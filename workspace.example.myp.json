@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "programme": "MYP",
+  "student": {
+    "display_name": "Your Name",
+    "cohort": "MYP5 2026-27",
+    "school": "Your School",
+    "timezone": "Asia/Kolkata"
+  },
+  "assessment": {
+    "code": "MYE",
+    "label": "Mid-Year Examination",
+    "year": "2026-27",
+    "defaults": {
+      "date": "TBC",
+      "duration": "TBC",
+      "paper": "Criterion A-D",
+      "marks": "TBC",
+      "sections": "Criterion A // knowing and understanding · B // investigating · C // communicating · D // thinking critically"
+    },
+    "overrides": {}
+  },
+  "subjects": [
+    {
+      "folder": "MYP5 Language and Literature",
+      "name": "Language and Literature",
+      "short": "Lang & Lit",
+      "code": "LL",
+      "level": "MYP5",
+      "group": "Language and Literature",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Language Acquisition",
+      "name": "Language Acquisition",
+      "short": "Lang Acq",
+      "code": "LA",
+      "level": "MYP5",
+      "group": "Language Acquisition",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Individuals and Societies",
+      "name": "Individuals and Societies",
+      "short": "I&S",
+      "code": "IS",
+      "level": "MYP5",
+      "group": "Individuals and Societies",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Sciences",
+      "name": "Sciences",
+      "short": "Sciences",
+      "code": "SCI",
+      "level": "MYP5",
+      "group": "Sciences",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Mathematics",
+      "name": "Mathematics",
+      "short": "Math",
+      "code": "MATH",
+      "level": "MYP5",
+      "group": "Mathematics",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Arts",
+      "name": "Arts",
+      "short": "Arts",
+      "code": "ARTS",
+      "level": "MYP5",
+      "group": "Arts",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Physical and Health Education",
+      "name": "Physical and Health Education",
+      "short": "PHE",
+      "code": "PHE",
+      "level": "MYP5",
+      "group": "Physical and Health Education",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "MYP5 Design",
+      "name": "Design",
+      "short": "Design",
+      "code": "DES",
+      "level": "MYP5",
+      "group": "Design",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    }
+  ],
+  "contacts": [
+    {
+      "role": "MYP Coordinator",
+      "name": "",
+      "email": ""
+    }
+  ]
+}

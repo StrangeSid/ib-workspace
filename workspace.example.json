@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "programme": "DP",
+  "student": {
+    "display_name": "Your Name",
+    "cohort": "2026-2028",
+    "school": "Your School",
+    "timezone": "Asia/Kolkata"
+  },
+  "assessment": {
+    "code": "HYE",
+    "label": "Half-Yearly Examination",
+    "year": "2026-27",
+    "defaults": {
+      "date": "TBC",
+      "duration": "TBC",
+      "paper": "TBC",
+      "marks": "TBC",
+      "sections": "TBC"
+    },
+    "overrides": {
+      "Math AA HL": {
+        "date": "2026-12-10",
+        "duration": "2 hr",
+        "paper": "Paper 1",
+        "marks": "110",
+        "sections": "Section A // short response · Section B // extended response"
+      }
+    }
+  },
+  "subjects": [
+    {
+      "folder": "English A L&L SL",
+      "name": "English A: Language and Literature",
+      "short": "English A",
+      "code": "ENGA",
+      "level": "SL",
+      "group": "Group 1",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "French B SL",
+      "name": "French B",
+      "short": "French B",
+      "code": "FRB",
+      "level": "SL",
+      "group": "Group 2",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "Economics HL",
+      "name": "Economics",
+      "short": "Economics",
+      "code": "ECON",
+      "level": "HL",
+      "group": "Group 3",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "Computer Science HL",
+      "name": "Computer Science",
+      "short": "CS",
+      "code": "CS",
+      "level": "HL",
+      "group": "Group 4",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "Math AA HL",
+      "name": "Mathematics: Analysis and Approaches",
+      "short": "Math AA",
+      "code": "MAA",
+      "level": "HL",
+      "group": "Group 5",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    },
+    {
+      "folder": "Business Management SL",
+      "name": "Business Management",
+      "short": "BM",
+      "code": "BM",
+      "level": "SL",
+      "group": "Group 3",
+      "teacher": "",
+      "email": "",
+      "section": ""
+    }
+  ],
+  "contacts": [
+    {
+      "role": "DP Coordinator",
+      "name": "",
+      "email": ""
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# Public-fork ignore rules.
+#
+# The workspace is private by default. If you explicitly decide to publish a
+# sanitized fork, copy this file over .gitignore:
+#
+#   cp .gitignore.public .gitignore
+#
+# It excludes the material that must never be published: teacher files, past
+# papers, textbooks, student work, media, and local archives.
+#
+# Then run:
+#   python3 scripts/verify.py --public
+#   git ls-files
+#
+# Do not publish a filled workspace just because these patterns exist. Read
+# PUBLISHING.md first.
+
+# Source documents and media
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.csv
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+*.tif
+*.tiff
+*.mp3
+*.m4a
+*.wav
+*.mp4
+*.mov
+*.avi
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.eml
+*.msg
+*.stl
+*.obj
+*.blend
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# Student and school data
+Student_Work/
+Direct_Resources/
+workspace.json
+COURSES.md
+TEACHER_RESOURCES_INDEX.md
+Coursework/**/Direct_Shared/
+Coursework/**/Scraped_External/
+Pathways/**/MAIL_LOG.md
+
+# Secrets and local state
+.env
+.env.*
+*token*.json
+.credentials/
+secrets/
+*.pem
+*.key
+*.p12
+
+# OS / tooling
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tmp/
+store/

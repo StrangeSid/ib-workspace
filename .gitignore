@@ -1,0 +1,56 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+~$*
+
+# Editor / tooling
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+tmp/
+scratch/
+
+# Credentials and local secrets
+.env
+.env.*
+*.token
+*token*.json
+.credentials/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local adapter caches (never commit)
+.induslms_token.json
+outlook_token.json
+sharepoint_token.json
+graph_token.json
+
+# Local downloads / working copies
+Downloads/
+export/
+store/
+*.eml
+
+# Keep the template's example files
+!workspace.example.json
+!workspace.example.myp.json
