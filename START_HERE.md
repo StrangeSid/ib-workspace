@@ -33,6 +33,7 @@ git clone https://github.com/StrangeSid/ib-workspace.git ib-workspace
 cd ib-workspace
 # create a private repo, then:
 git remote set-url origin git@github.com:YOUR-USER/ib-workspace.git
+git push -u origin main
 ```
 
 Your workspace is **private by default**. Do not fork the public template: a

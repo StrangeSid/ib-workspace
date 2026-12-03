@@ -3,8 +3,9 @@
 **The workspace is private by default. Publishing is not part of setup and is not
 offered as a choice during onboarding.**
 
-This file exists for the day a student explicitly decides to publish a fork: a
-template, a sanitized example, or a portfolio. It is an audit, not a workflow.
+This file exists for the day a student explicitly decides to publish a sanitized
+copy: a template, a sanitized example, or a portfolio. It is an audit, not a
+workflow.
 
 If you are onboarding a student, do not mention this file unless they ask.
 

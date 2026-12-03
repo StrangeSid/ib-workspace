@@ -52,6 +52,7 @@ git clone https://github.com/StrangeSid/ib-workspace.git ib-workspace
 cd ib-workspace
 # create a private repo, then:
 git remote set-url origin git@github.com:YOUR-USER/ib-workspace.git
+git push -u origin main
 
 # 2. Create your configuration
 cp workspace.example.json workspace.json          # DP example
