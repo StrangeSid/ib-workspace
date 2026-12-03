@@ -70,6 +70,31 @@ SUBJECT_FILES = (
 
 VALID_LEVELS = {"MYP1", "MYP2", "MYP3", "MYP4", "MYP5", "SL", "HL", "AHL", "CP"}
 VALID_PROGRAMMES = {"MYP", "DP", "CP"}
+RESERVED_FOLDERS = {
+    ".git",
+    ".github",
+    "scripts",
+    "templates",
+    "integrations",
+    "exam syllabus",
+    "coursework",
+    "pathways",
+    "docs",
+    "node_modules",
+    "readme.md",
+    "agents.md",
+    "bootstrap.md",
+    "docs.md",
+    "onboarding.md",
+    "changelog.md",
+    "makefile",
+    "license",
+    "courses.md",
+    "teacher_resources_index.md",
+    "workspace.json",
+    "workspace.example.json",
+    "workspace.example.myp.json",
+}
 
 FORBIDDEN_EXTENSIONS = {
     ".pdf",
@@ -271,6 +296,10 @@ def check_workspace(root: Path) -> None:
         folder = str(subject.get("folder", "")).strip()
         if folder in folders:
             error(f"workspace.json: duplicate subject folder {folder!r}")
+        if folder.startswith("."):
+            error(f"workspace.json: subject folder must not be hidden: {folder!r}")
+        if folder.lower() in RESERVED_FOLDERS:
+            error(f"workspace.json: subject folder collides with repo infrastructure: {folder!r}")
         folders.add(folder)
         level = str(subject.get("level", "")).strip().upper()
         if level not in VALID_LEVELS:
