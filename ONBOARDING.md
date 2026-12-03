@@ -431,7 +431,8 @@ Use the MCP schema your OpenCode version expects. Known shape:
 }
 ```
 
-If your version uses `mcp.servers`, adapt the same command/args/environment.
+If your version uses `mcp.servers`, adapt the same command/args/environment. If
+it uses `env` instead of `environment`, rename that key.
 
 #### Claude Code config
 
