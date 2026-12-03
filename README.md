@@ -1,5 +1,7 @@
 # IB Workspace
 
+[![verify](https://github.com/StrangeSid/ib-workspace/actions/workflows/verify.yml/badge.svg)](https://github.com/StrangeSid/ib-workspace/actions/workflows/verify.yml)
+
 > One repository for an IB programme: every source, note, assessment pack,
 > coursework artefact, and marked submission in one place.
 >
