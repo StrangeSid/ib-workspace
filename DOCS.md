@@ -14,7 +14,7 @@ ib-workspace/
 ├── README.md
 ├── START_HERE.md
 ├── ONBOARDING.md
-├── OBBOARDING.md                 # alias for the misspelled request; points to ONBOARDING
+├── OBBOARDING.md                 # alias for the alternate spelling; points to ONBOARDING
 ├── CHANGELOG.md
 ├── AGENTS.md
 ├── BOOTSTRAP.md

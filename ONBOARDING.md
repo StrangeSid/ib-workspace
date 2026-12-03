@@ -1,7 +1,6 @@
 # Onboarding
 
-> If you are looking for `OBBOARDING.md`, this is the maintained guide. The alias
-> file points here.
+> Looking for `OBBOARDING.md`? This is the maintained guide. The alias points here.
 
 A detailed setup guide for agentic clients (OpenCode, Claude Code, Claude Desktop,
 Cursor, Codex, or any MCP-capable host) and for the human working with them.
