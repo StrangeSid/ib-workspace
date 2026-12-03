@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SUBJECT}} {{LEVEL}} — {{ASSESSMENT}} Checklist</title>
+<!--
+  CHECKLIST SHELL — copy to:
+    Exam Syllabus/<ASSESSMENT>/<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html
+
+  CONTRACT
+  - One <details class="unit-block" data-unit="unit.N"> per unit.
+  - One <details class="topic" data-topic="N.N"> per topic.
+  - One <input type="checkbox" data-id="N.N.N"> per testable item.
+  - Tools: <details class="unit-block" data-unit="unit.tools"> with data-id="tool.<name>".
+  - Counts are rendered by JS; the initial text is a placeholder.
+  - Every unit and topic starts closed. Do not add `open`.
+  - localStorage key: {{LS_KEY}}
+  - No external fonts, scripts, images, analytics, or network calls.
+  - Replace the sample units/topics/items; keep the structure and JS.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f1e8;
+    --ink: #14130d;
+    --dim: #6c695b;
+    --line: #14130d;
+    --hair: #bdb9a7;
+    --hl: #e7e4d5;
+    --accent: #0e6b33;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 40px 32px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13.5px/1.55 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-variant-ligatures: none;
+  }
+
+  .wrap { max-width: 900px; margin: 0; }
+
+  .path {
+    margin: 0 0 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .prompt { margin-right: 10px; font-weight: 400; color: var(--accent); }
+  .suffix { font-weight: 400; color: var(--dim); }
+  .sub { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
+  .meta {
+    margin: 12px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .meta + .meta { margin-top: 4px; }
+  header { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+
+  .status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 14px;
+  }
+  .bar { font-size: 13px; color: var(--accent); white-space: pre; }
+  .count { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .reset {
+    margin-left: auto;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .reset:hover { background: var(--ink); color: var(--bg); }
+  .reset:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+  .unit-block { margin-top: 16px; border-top: 1px solid var(--line); }
+  .unit-block:first-of-type { margin-top: 16px; border-top: 0; }
+  .unit-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 2px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .unit-head::-webkit-details-marker { display: none; }
+  .unit-head:hover { background: var(--hl); }
+  .unit-head:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .utog { flex: none; width: 3ch; font-size: 11px; color: var(--dim); }
+  .utog::before { content: "[+]"; }
+  .unit-block[open] > summary .utog::before { content: "[-]"; color: var(--accent); }
+  .uname {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .idx { margin-right: 8px; color: var(--dim); }
+  .ucount { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .unit-body { padding: 2px 0 0 2ch; }
+
+  details.topic { border-bottom: 1px solid var(--hair); }
+  summary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 2px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--hl); }
+  summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .tog { flex: none; width: 3ch; font-size: 11px; color: var(--dim); }
+  .tog::before { content: "[+]"; }
+  details.topic[open] > summary .tog::before { content: "[-]"; color: var(--accent); }
+  .num { flex: none; width: 4ch; font-size: 12px; color: var(--dim); }
+  .name { flex: 1; font-weight: 700; }
+  .tag { font-size: 10px; letter-spacing: 0.04em; color: var(--dim); }
+  .tcount { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  details.complete .tcount { color: var(--accent); }
+
+  .items {
+    margin: 0;
+    padding: 0 0 12px 3ch;
+    list-style: none;
+  }
+  .items li { margin: 0; }
+  .items label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 3px 0;
+    cursor: pointer;
+  }
+  .items input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+  .box { flex: none; font-weight: 700; color: var(--dim); white-space: pre; }
+  .box::before { content: "[ ]"; }
+  input:checked ~ .box::before { content: "[x]"; color: var(--accent); }
+  input:checked ~ .txt { color: var(--dim); text-decoration: line-through; text-decoration-thickness: 1px; }
+  input:focus-visible ~ .box { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+  .hint { margin: 7px 0 0; font-size: 11px; color: var(--dim); }
+  .tools-list { padding: 4px 0 0; }
+
+  footer {
+    display: grid;
+    gap: 5px;
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--dim);
+  }
+  footer b { color: var(--ink); font-weight: 700; }
+  noscript { display: block; margin-top: 12px; color: var(--dim); font-size: 11px; }
+
+  @media (max-width: 560px) {
+    body { padding: 24px 16px 48px; }
+    h1 { font-size: 22px; }
+    .items { padding-left: 2ch; }
+    .unit-body { padding-left: 1ch; }
+    .tcount, .tag { white-space: nowrap; }
+  }
+  @media print {
+    body { padding: 0; background: #fff; color: #000; font-size: 11px; }
+    .status, .reset, noscript { display: none !important; }
+    .unit-block, details.topic { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="path">{{PROGRAMME}} / {{LEVEL}} / {{ASSESSMENT}}</p>
+    <h1><span class="prompt">&gt;</span>{{SUBJECT}} <span class="suffix">/ {{LEVEL}}</span></h1>
+    <p class="sub">{{EXAM_LABEL}} // topic checklist</p>
+    <p class="meta">{{EXAM_DATE}} / {{DURATION}} / {{PAPER}} / {{MARKS}}</p>
+    <p class="meta structure">{{SECTIONS}}</p>
+
+    <div class="status">
+      <span class="bar" id="bar" aria-hidden="true">[........................]</span>
+      <span class="count" id="count" aria-live="polite">00/11</span>
+      <button class="reset" id="reset" type="button">[ reset ]</button>
+    </div>
+    <noscript>JavaScript is required for progress tracking. The checklist still reads without it.</noscript>
+  </header>
+
+  <!-- UNIT 01 -->
+  <details class="unit-block" data-unit="unit.1">
+    <summary class="unit-head">
+      <span class="utog" aria-hidden="true"></span>
+      <span class="uname"><span class="idx">Unit 01 //</span>Foundations</span>
+      <span class="ucount">00/05</span>
+    </summary>
+    <div class="unit-body">
+
+      <details class="topic" data-topic="1.1">
+        <summary>
+          <span class="tog" aria-hidden="true"></span>
+          <span class="num">1.1</span>
+          <span class="name">Definitions and scope</span>
+          <span class="tcount">00/03</span>
+        </summary>
+        <ul class="items">
+          <li><label><input type="checkbox" data-id="1.1.1"><span class="box" aria-hidden="true"></span><span class="txt">Define the core terms in the official wording</span></label></li>
+          <li><label><input type="checkbox" data-id="1.1.2"><span class="box" aria-hidden="true"></span><span class="txt">State the scope and boundaries of the topic</span></label></li>
+          <li><label><input type="checkbox" data-id="1.1.3"><span class="box" aria-hidden="true"></span><span class="txt">Distinguish the topic from the nearest confusable concept</span></label></li>
+        </ul>
+      </details>
+
+      <details class="topic" data-topic="1.2">
+        <summary>
+          <span class="tog" aria-hidden="true"></span>
+          <span class="num">1.2</span>
+          <span class="name">Core processes</span>
+          <span class="tcount">00/02</span>
+        </summary>
+        <ul class="items">
+          <li><label><input type="checkbox" data-id="1.2.1"><span class="box" aria-hidden="true"></span><span class="txt">Describe the process in the correct sequence</span></label></li>
+          <li><label><input type="checkbox" data-id="1.2.2"><span class="box" aria-hidden="true"></span><span class="txt">Identify the inputs, outputs, and limiting factors</span></label></li>
+        </ul>
+      </details>
+
+    </div>
+  </details>
+
+  <!-- UNIT 02 -->
+  <details class="unit-block" data-unit="unit.2">
+    <summary class="unit-head">
+      <span class="utog" aria-hidden="true"></span>
+      <span class="uname"><span class="idx">Unit 02 //</span>Application</span>
+      <span class="ucount">00/04</span>
+    </summary>
+    <div class="unit-body">
+
+      <details class="topic" data-topic="2.1">
+        <summary>
+          <span class="tog" aria-hidden="true"></span>
+          <span class="num">2.1</span>
+          <span class="name">Methods and calculations</span>
+          <span class="tcount">00/02</span>
+        </summary>
+        <ul class="items">
+          <li><label><input type="checkbox" data-id="2.1.1"><span class="box" aria-hidden="true"></span><span class="txt">Apply the method to a worked example</span></label></li>
+          <li><label><input type="checkbox" data-id="2.1.2"><span class="box" aria-hidden="true"></span><span class="txt">Check the answer, units, and reasonableness</span></label></li>
+        </ul>
+      </details>
+
+      <details class="topic" data-topic="2.2">
+        <summary>
+          <span class="tog" aria-hidden="true"></span>
+          <span class="num">2.2</span>
+          <span class="name">Evaluation</span>
+          <span class="tcount">00/02</span>
+        </summary>
+        <ul class="items">
+          <li><label><input type="checkbox" data-id="2.2.1"><span class="box" aria-hidden="true"></span><span class="txt">Evaluate with explicit criteria, not two lists</span></label></li>
+          <li><label><input type="checkbox" data-id="2.2.2"><span class="box" aria-hidden="true"></span><span class="txt">Reach a judgement and state the limitation</span></label></li>
+        </ul>
+      </details>
+
+    </div>
+  </details>
+
+  <!-- TOOLKIT -->
+  <details class="unit-block" data-unit="unit.tools">
+    <summary class="unit-head">
+      <span class="utog" aria-hidden="true"></span>
+      <span class="uname"><span class="idx">Toolkit //</span>Frameworks</span>
+      <span class="ucount">00/02</span>
+    </summary>
+    <div class="unit-body">
+      <p class="hint">Cross-topic tools. Learn each one cold; apply inside answers.</p>
+      <ul class="items tools-list">
+        <li><label><input type="checkbox" data-id="tool.example-a"><span class="box" aria-hidden="true"></span><span class="txt">Framework A — components, use, limitation</span></label></li>
+        <li><label><input type="checkbox" data-id="tool.example-b"><span class="box" aria-hidden="true"></span><span class="txt">Framework B — components, use, limitation</span></label></li>
+      </ul>
+      <p class="hint">Concepts // change · evidence · evaluation · communication</p>
+    </div>
+  </details>
+
+  <footer>
+    <p><b>Not in scope //</b> {{EXCLUSIONS}}</p>
+    <p><b>Format //</b> {{FORMAT_NOTE}}</p>
+    <p><b>Source //</b> {{SOURCE}} · Progress is saved in this browser until reset.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var KEY = "{{LS_KEY}}" || "checklist-v1";
+  var BAR = 24;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-id]'));
+  var topics = Array.prototype.slice.call(document.querySelectorAll("details.topic"));
+  var units = Array.prototype.slice.call(document.querySelectorAll("details.unit-block"));
+  var barEl = document.getElementById("bar");
+  var countEl = document.getElementById("count");
+  var saved = { checked: {}, open: {} };
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        saved.checked = parsed.checked || {};
+        saved.open = parsed.open || {};
+      }
+    }
+  } catch (e) {}
+
+  function store() {
+    try {
+      if (!Object.keys(saved.checked).length && !Object.keys(saved.open).length) {
+        localStorage.removeItem(KEY);
+      } else {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      }
+    } catch (e) {}
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  boxes.forEach(function (box) {
+    if (saved.checked[box.dataset.id]) box.checked = true;
+    box.addEventListener("change", function () {
+      if (box.checked) saved.checked[box.dataset.id] = true;
+      else delete saved.checked[box.dataset.id];
+      store();
+      render();
+    });
+  });
+
+  function initOpen(el, key) {
+    el.open = saved.open[key] === true;
+    el.addEventListener("toggle", function () {
+      if (el.open) saved.open[key] = true;
+      else delete saved.open[key];
+      store();
+    });
+  }
+
+  topics.forEach(function (topic) { initOpen(topic, topic.dataset.topic); });
+  units.forEach(function (unit) { initOpen(unit, unit.dataset.unit); });
+
+  function render() {
+    var total = boxes.length;
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var filled = total ? Math.round((done / total) * BAR) : 0;
+    barEl.textContent = "[" + "#".repeat(filled) + ".".repeat(BAR - filled) + "]";
+    countEl.textContent = pad(done) + "/" + pad(total);
+
+    topics.forEach(function (topic) {
+      var topicBoxes = Array.prototype.slice.call(topic.querySelectorAll('input[data-id]'));
+      var topicDone = topicBoxes.filter(function (b) { return b.checked; }).length;
+      var label = topic.querySelector(".tcount");
+      if (label) label.textContent = pad(topicDone) + "/" + pad(topicBoxes.length);
+      topic.classList.toggle("complete", topicBoxes.length > 0 && topicDone === topicBoxes.length);
+    });
+
+    units.forEach(function (unit) {
+      var unitBoxes = Array.prototype.slice.call(unit.querySelectorAll('input[data-id]'));
+      var unitDone = unitBoxes.filter(function (b) { return b.checked; }).length;
+      var label = unit.querySelector(".ucount");
+      if (label) label.textContent = pad(unitDone) + "/" + pad(unitBoxes.length);
+    });
+  }
+
+  var reset = document.getElementById("reset");
+  if (reset) {
+    reset.addEventListener("click", function () {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      if (done && !window.confirm("Clear all " + done + " checked items?")) return;
+      saved = { checked: {}, open: {} };
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      boxes.forEach(function (b) { b.checked = false; });
+      topics.forEach(function (t) { t.open = false; });
+      units.forEach(function (u) { u.open = false; });
+      render();
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

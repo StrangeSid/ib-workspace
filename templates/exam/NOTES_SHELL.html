@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SUBJECT}} {{LEVEL}} — {{ASSESSMENT}} Notes</title>
+<!--
+  NOTES SHELL — copy to:
+    Exam Syllabus/<ASSESSMENT>/<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html
+
+  CONTRACT
+  - Single self-contained file. No external fonts, scripts, images, analytics.
+  - Search input #q, results #results, index links with data-target.
+  - Playbook sections: <details class="fold" id="..." data-title="..." data-unit="...">.
+  - Topic sections: <details class="topic" id="..." data-title="..." data-unit="..." data-keywords="...">.
+  - Every searchable section needs data-title, data-unit, data-keywords.
+  - Key playbook sections may start open; topic sections start closed.
+  - Replace the sample content; keep the CSS/JS shell.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f1e8;
+    --panel: #fbfaf4;
+    --ink: #14130d;
+    --dim: #6c695b;
+    --line: #14130d;
+    --hair: #bdb9a7;
+    --hl: #e7e4d5;
+    --accent: #0e6b33;
+    --warn: #8a3b2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 36px 32px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13.5px/1.62 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-variant-ligatures: none;
+  }
+  .wrap { max-width: 920px; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { background: var(--hl); }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { margin: 0 0 4px; }
+  strong { font-weight: 700; }
+  code { font: inherit; background: var(--hl); padding: 0 3px; }
+
+  .path { margin: 0 0 12px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  h1 { margin: 0; font-size: clamp(23px, 3.2vw, 31px); line-height: 1.12; letter-spacing: -.02em; }
+  .prompt { margin-right: 10px; font-weight: 400; color: var(--accent); }
+  .suffix { font-weight: 400; color: var(--dim); }
+  .sub { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
+  .meta { margin: 12px 0 0; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+  .meta + .meta { margin-top: 3px; }
+  header { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+  .searchbox { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+  #q {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+  }
+  #q:focus { outline: 1px solid var(--accent); outline-offset: 1px; }
+  .btn {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .searchmeta { margin: 6px 0 0; font-size: 11px; color: var(--dim); min-height: 15px; }
+  .results { margin: 6px 0 0; display: none; border: 1px solid var(--line); background: var(--panel); }
+  .results.show { display: block; }
+  .result {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .result:last-child { border-bottom: 0; }
+  .result:hover, .result:focus-visible { background: var(--hl); outline: none; }
+  .runit { color: var(--dim); font-size: 10.5px; margin-right: 8px; }
+  .rtitle { font-weight: 700; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+  .index { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .index h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .indexgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 26px; }
+  .indexgroup { margin-bottom: 8px; }
+  .indexgroup h3 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+  .index a { display: block; padding: 2px 0; font-size: 12.5px; text-decoration: none; }
+  .index a::before { content: "→ "; color: var(--dim); }
+  .index a:hover { text-decoration: underline; }
+
+  section.block { margin-top: 34px; }
+  .block > h2 {
+    margin: 0 0 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .lead { color: var(--dim); font-size: 12.5px; margin-bottom: 12px; }
+
+  details.topic, details.fold { border-bottom: 1px solid var(--hair); background: transparent; }
+  details.topic > summary, details.fold > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 9px 2px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  details.topic > summary::-webkit-details-marker, details.fold > summary::-webkit-details-marker { display: none; }
+  details.topic > summary:hover, details.fold > summary:hover { background: var(--hl); }
+  summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .tog { flex: none; width: 3ch; font-size: 11px; color: var(--dim); }
+  .tog::before { content: "[+]"; }
+  details[open] > summary .tog::before { content: "[-]"; color: var(--accent); }
+  .num { flex: none; width: 4ch; font-size: 12px; color: var(--dim); }
+  .name { flex: 1; font-weight: 700; font-size: 13.5px; }
+  .tag { font-size: 10px; color: var(--dim); letter-spacing: .04em; }
+  .body { padding: 2px 0 15px 3ch; }
+  .body h3 { margin: 16px 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .body h4 { margin: 12px 0 4px; font-size: 12px; }
+  .body > :first-child { margin-top: 0; }
+  .body p:last-child, .body ul:last-child, .body ol:last-child { margin-bottom: 0; }
+
+  .src { margin: 12px 0 0; font-size: 10.5px; color: var(--dim); border-top: 1px dotted var(--hair); padding-top: 6px; }
+
+  .callout, .warn, .exam {
+    margin: 12px 0;
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
+    font-size: 12.5px;
+  }
+  .warn { border-left-color: var(--warn); }
+  .exam { border-left-color: var(--ink); }
+  .callout p:last-child, .warn p:last-child, .exam p:last-child { margin-bottom: 0; }
+  .label { display: block; margin-bottom: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+
+  .tablewrap { overflow-x: auto; margin: 10px 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.45; }
+  th, td { padding: 5px 7px; border: 1px solid var(--hair); vertical-align: top; text-align: left; }
+  th { background: var(--hl); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; }
+  tr:nth-child(even) td { background: rgba(255,255,255,.35); }
+  td.num, th.num { white-space: nowrap; }
+
+  figure.diagram { margin: 14px 0; padding: 10px 12px 8px; border: 1px solid var(--hair); background: var(--panel); overflow-x: auto; }
+  figure.diagram svg { display: block; width: 100%; height: auto; min-width: 680px; }
+  figcaption { margin-top: 6px; font-size: 10.5px; color: var(--dim); }
+  .svg-box { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+  .svg-line { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .svg-dash { fill: none; stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 3; }
+  .svg-accent { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .svg-text { fill: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .svg-dim { fill: var(--dim); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+  .svg-green { fill: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; }
+
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 10.5px; line-height: 1.6; color: var(--dim); }
+  footer p { margin: 0 0 4px; }
+  footer b { color: var(--ink); }
+  .top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 10.5px;
+    text-decoration: none;
+  }
+  .top:hover { background: var(--ink); color: var(--bg); }
+
+  @media (max-width: 560px) {
+    body { padding: 24px 16px 56px; }
+    h1 { font-size: 22px; }
+    .indexgrid { grid-template-columns: 1fr; }
+    .body { padding-left: 1ch; }
+    .num { width: 3.5ch; }
+    .top { display: none; }
+  }
+  @media print {
+    .searchbox, .results, .searchmeta, .controls, .index, .top { display: none !important; }
+    body { padding: 0; background: #fff; color: #000; font-size: 11px; }
+    details { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="path">{{PROGRAMME}} / {{LEVEL}} / {{ASSESSMENT}} // revision notes</p>
+    <h1><span class="prompt">&gt;</span>{{SUBJECT}} <span class="suffix">/ {{LEVEL}}</span></h1>
+    <p class="sub">{{EXAM_LABEL}} {{EXAM_YEAR}} // definitions, worked examples, diagrams, answer frames</p>
+    <p class="meta">{{EXAM_DATE}} / {{DURATION}} / {{PAPER}} / {{MARKS}}</p>
+    <p class="meta">{{SECTIONS}}</p>
+  </header>
+
+  <div class="searchbox" role="search">
+    <input id="q" type="search" placeholder="Search every topic, definition, formula…" autocomplete="off" aria-label="Search notes">
+    <button class="btn" id="clear" type="button">[ clear ]</button>
+    <button class="btn" data-expand="open" type="button">[ expand all ]</button>
+    <button class="btn" data-expand="close" type="button">[ collapse all ]</button>
+  </div>
+  <p class="searchmeta" id="searchmeta">Type to search every topic, or use the index below. Press / to focus.</p>
+  <div class="results" id="results" role="listbox" aria-label="Search results"></div>
+
+  <nav class="index" id="index" aria-label="Topic index">
+    <h2>Index</h2>
+    <div class="indexgrid">
+      <div class="indexgroup">
+        <h3>Playbook</h3>
+        <a href="#format" data-target="format">Assessment format and scope</a>
+        <a href="#objectives" data-target="objectives">Objectives and command terms</a>
+        <a href="#frames" data-target="frames">Answer frames</a>
+      </div>
+      <div class="indexgroup">
+        <h3>Unit 01 // Foundations</h3>
+        <a href="#t1-1" data-target="t1-1">1.1 Definitions and scope</a>
+        <a href="#t1-2" data-target="t1-2">1.2 Core processes</a>
+      </div>
+      <div class="indexgroup">
+        <h3>Toolkit and reference</h3>
+        <a href="#toolkit" data-target="toolkit">Toolkit / methods</a>
+        <a href="#formulae" data-target="formulae">Formula / criterion sheet</a>
+        <a href="#sources" data-target="sources">Sources</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="block">
+    <h2>Playbook</h2>
+
+    <details class="fold" id="format" data-title="Assessment format and scope" data-unit="Playbook" data-keywords="format scope duration marks criteria sections paper task exclusions" open>
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Assessment format and scope</span>
+        <span class="tag">playbook</span>
+      </summary>
+      <div class="body">
+        <p class="lead">Confirm this from the newest dated official source. Record conflicts in the assessment README and footer.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Component</th><th>Time</th><th>Marks / criteria</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>{{PAPER}}</td><td>{{DURATION}}</td><td>{{MARKS}}</td><td>{{SECTIONS}}</td></tr>
+              <tr><td>Section / task A</td><td>TBC</td><td>TBC</td><td>Replace with the confirmed structure</td></tr>
+              <tr><td>Section / task B</td><td>TBC</td><td>TBC</td><td>Replace with the confirmed structure</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>In scope</h3>
+        <ul>
+          <li>Replace with the official in-scope topic list.</li>
+          <li>Preserve the official numbering and wording.</li>
+        </ul>
+        <h3>Not in scope / level exclusions</h3>
+        <p>{{EXCLUSIONS}}</p>
+        <p class="src">Source: {{SOURCE}}</p>
+      </div>
+    </details>
+
+    <details class="fold" id="objectives" data-title="Objectives and command terms" data-unit="Playbook" data-keywords="AO1 AO2 AO3 AO4 criteria A B C D command terms markband descriptors" open>
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Objectives and command terms</span>
+        <span class="tag">playbook</span>
+      </summary>
+      <div class="body">
+        <p class="lead">Keep the set that matches the programme; delete the other table.</p>
+        <h3>DP: assessment objectives</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>AO</th><th>What it rewards</th><th>How to evidence it</th></tr></thead>
+            <tbody>
+              <tr><td>AO1</td><td>Knowledge and understanding</td><td>Accurate definitions, terms, and concepts</td></tr>
+              <tr><td>AO2</td><td>Application and analysis</td><td>Use the concept in a new context; explain cause and effect</td></tr>
+              <tr><td>AO3</td><td>Synthesis and evaluation</td><td>Weigh evidence, compare, judge, and recommend</td></tr>
+              <tr><td>AO4</td><td>Use of relevant skills</td><td>Calculations, sources, data, or practical technique</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>MYP: criteria</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Criterion</th><th>What it rewards</th><th>How to evidence it</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>Knowing and understanding</td><td>Accurate terminology, concepts, and explanations</td></tr>
+              <tr><td>B</td><td>Investigating</td><td>Research question, method, sources, or inquiry process</td></tr>
+              <tr><td>C</td><td>Communicating</td><td>Structure, register, conventions, and clarity</td></tr>
+              <tr><td>D</td><td>Thinking critically</td><td>Analysis, evaluation, synthesis, and judgement</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Command terms</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Term</th><th>Expectation</th><th>Typical length</th></tr></thead>
+            <tbody>
+              <tr><td>Define / state</td><td>Precise meaning; no example needed</td><td>1–2 lines</td></tr>
+              <tr><td>Describe</td><td>Features or sequence; no judgement</td><td>3–5 lines</td></tr>
+              <tr><td>Explain</td><td>Reasons, mechanisms, cause and effect</td><td>1 paragraph</td></tr>
+              <tr><td>Analyse</td><td>Break down, connect, show significance</td><td>1–2 paragraphs</td></tr>
+              <tr><td>Evaluate / discuss</td><td>Both sides, criteria, judgement</td><td>2+ paragraphs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Source: subject guide / criteria document. Replace with the exact published wording.</p>
+      </div>
+    </details>
+
+    <details class="fold" id="frames" data-title="Answer frames" data-unit="Playbook" data-keywords="answer frame structure paragraph mark tariff criterion SADEC evaluation conclusion" open>
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Answer frames</span>
+        <span class="tag">playbook</span>
+      </summary>
+      <div class="body">
+        <div class="exam">
+          <span class="label">School framework</span>
+          <p><strong>{{FRAME}}</strong></p>
+          <p>Replace with the school's named frame if one exists. Do not invent a generic essay structure when the teacher has given one.</p>
+        </div>
+        <h3>Generic evaluation frame</h3>
+        <ol>
+          <li><strong>Statement</strong> — answer the command term directly.</li>
+          <li><strong>Evidence</strong> — use the case, source, data, or text.</li>
+          <li><strong>Analysis</strong> — explain how the evidence supports the statement.</li>
+          <li><strong>Counterpoint</strong> — the strongest alternative or limitation.</li>
+          <li><strong>Judgement</strong> — weigh and conclude, with a criterion.</li>
+        </ol>
+        <h3>Mark / criterion templates</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Tariff / level</th><th>What to include</th><th>Common failure</th></tr></thead>
+            <tbody>
+              <tr><td>2 marks / low</td><td>Definition + one example</td><td>Example without a link</td></tr>
+              <tr><td>4 marks / middle</td><td>Two points + explanation</td><td>Two lists, no analysis</td></tr>
+              <tr><td>6 marks / upper</td><td>Analysis + counterpoint + judgement</td><td>No criterion for the judgement</td></tr>
+              <tr><td>10 marks / top</td><td>Frame + case evidence + both sides + stakeholders + short/long term + recommendation</td><td>Description instead of evaluation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Pre-submit checklist</h3>
+        <ul>
+          <li>Command term answered, not just the topic discussed.</li>
+          <li>Case/source/text evidence used.</li>
+          <li>Tool or framework applied, not just named.</li>
+          <li>Both sides or a genuine counterpoint.</li>
+          <li>Stakeholders, short/long term, and missing information considered.</li>
+          <li>Judgement or recommendation stated.</li>
+          <li>Units, labels, and citations correct.</li>
+        </ul>
+        <p class="src">Source: teacher frame / mark scheme / criteria document.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>Unit 01 // Foundations</h2>
+
+    <details class="topic" id="t1-1" data-title="1.1 Definitions and scope" data-unit="Unit 01" data-keywords="definition scope terms concept boundaries">
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="num">1.1</span>
+        <span class="name">Definitions and scope</span>
+        <span class="tag">topic</span>
+      </summary>
+      <div class="body">
+        <h3>Definition</h3>
+        <p><strong>Core concept.</strong> Replace with the official definition. Define before explaining; explain before evaluating.</p>
+        <h3>Key terms</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Term</th><th>Definition</th><th>Use / trap</th></tr></thead>
+            <tbody>
+              <tr><td>Term A</td><td>Official meaning</td><td>Do not confuse with Term B</td></tr>
+              <tr><td>Term B</td><td>Official meaning</td><td>Different level of analysis</td></tr>
+              <tr><td>Term C</td><td>Official meaning</td><td>Needs a unit or example</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Formula and worked example</h3>
+        <div class="callout">
+          <p><strong>Formula //</strong> <code>Result = (Output / Input) × 100</code></p>
+          <p><strong>Worked example //</strong> Output = 45, Input = 60. Result = (45 / 60) × 100 = 75%.</p>
+          <p><strong>Interpretation //</strong> The process converts three-quarters of the input into the measured output; the remaining quarter is loss or inefficiency.</p>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 720 180" role="img" aria-labelledby="fig1-title">
+            <title id="fig1-title">Input, process, output, and evaluation flow</title>
+            <rect class="svg-box" x="10" y="40" width="140" height="70"></rect>
+            <text class="svg-text" x="26" y="70">INPUT</text>
+            <text class="svg-dim" x="26" y="88">source / data</text>
+            <line class="svg-line" x1="150" y1="75" x2="205" y2="75"></line>
+            <polygon points="205,75 195,70 195,80" fill="currentColor"></polygon>
+
+            <rect class="svg-box" x="210" y="40" width="150" height="70"></rect>
+            <text class="svg-text" x="226" y="70">PROCESS</text>
+            <text class="svg-dim" x="226" y="88">method / model</text>
+            <line class="svg-line" x1="360" y1="75" x2="415" y2="75"></line>
+            <polygon points="415,75 405,70 405,80" fill="currentColor"></polygon>
+
+            <rect class="svg-box" x="420" y="40" width="140" height="70"></rect>
+            <text class="svg-text" x="436" y="70">OUTPUT</text>
+            <text class="svg-dim" x="436" y="88">result / claim</text>
+            <line class="svg-dash" x1="560" y1="75" x2="615" y2="75"></line>
+            <polygon points="615,75 605,70 605,80" fill="currentColor"></polygon>
+
+            <rect class="svg-box" x="620" y="40" width="90" height="70" stroke-dasharray="4 3"></rect>
+            <text class="svg-green" x="632" y="70">EVALUATE</text>
+            <text class="svg-dim" x="632" y="88">limits</text>
+
+            <text class="svg-dim" x="10" y="145">Figure 1 // Replace the labels with the subject process. Keep the caption specific.</text>
+          </svg>
+          <figcaption>Figure 1 — A generic input → process → output → evaluation chain. Replace it with the actual process, matrix, or structure for this topic.</figcaption>
+        </figure>
+
+        <div class="exam">
+          <span class="label">Assessment application</span>
+          <p>Use the definition to open the answer, then apply it to the case/source. A definition alone earns the lowest band; the marks or criterion levels come from application and evaluation.</p>
+        </div>
+        <p class="src">Source: subject guide, page/section; teacher notes, date; past paper, session.</p>
+      </div>
+    </details>
+
+    <details class="topic" id="t1-2" data-title="1.2 Core processes" data-unit="Unit 01" data-keywords="process sequence comparison evaluation criteria">
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="num">1.2</span>
+        <span class="name">Core processes</span>
+        <span class="tag">topic</span>
+      </summary>
+      <div class="body">
+        <h3>Description</h3>
+        <p>Replace with the process in the correct sequence. Name the inputs, outputs, and limiting factors.</p>
+        <h3>Comparison</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Criterion</th><th>Approach A</th><th>Approach B</th><th>Implication</th></tr></thead>
+            <tbody>
+              <tr><td>Speed</td><td>Fast</td><td>Slow</td><td>Trade-off with accuracy</td></tr>
+              <tr><td>Cost</td><td>High</td><td>Low</td><td>Scale decides the better choice</td></tr>
+              <tr><td>Reliability</td><td>High</td><td>Variable</td><td>Context-dependent</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Evaluation</h3>
+        <p>Evaluate with explicit criteria, not two lists. State the criterion, apply it, and reach a judgement. Name the limitation of the evidence.</p>
+        <div class="warn">
+          <span class="label">Trap</span>
+          <p>Do not describe both sides and stop. The top band requires a weighed judgement and a stated limitation.</p>
+        </div>
+        <p class="src">Source: subject guide, page/section; teacher notes, date.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>Toolkit and reference</h2>
+
+    <details class="fold" id="toolkit" data-title="Toolkit and methods" data-unit="Toolkit" data-keywords="framework model method technique tool">
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Toolkit / methods</span>
+        <span class="tag">reference</span>
+      </summary>
+      <div class="body">
+        <p class="lead">One line per tool. De-duplicate across topics. Mark HL-only, extension, or criterion-specific tools.</p>
+        <ul>
+          <li><strong>Framework A</strong> — components; when to use; limitation.</li>
+          <li><strong>Framework B</strong> — components; when to use; limitation.</li>
+          <li><strong>Method C</strong> — steps; units; common error.</li>
+        </ul>
+        <p class="src">Source: subject guide / teacher notes.</p>
+      </div>
+    </details>
+
+    <details class="fold" id="formulae" data-title="Formula and criterion sheet" data-unit="Reference" data-keywords="formula sheet criteria checklist units">
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Formula / criterion sheet</span>
+        <span class="tag">reference</span>
+      </summary>
+      <div class="body">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Formula / criterion</th><th>Meaning</th><th>Units / level</th></tr></thead>
+            <tbody>
+              <tr><td><code>Result = (Output / Input) × 100</code></td><td>Efficiency or yield</td><td>%</td></tr>
+              <tr><td>Criterion A</td><td>Knowing and understanding</td><td>0–8</td></tr>
+              <tr><td>AO1</td><td>Knowledge and understanding</td><td>Markband</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Source: formula booklet / criteria document.</p>
+      </div>
+    </details>
+
+    <details class="fold" id="sources" data-title="Sources" data-unit="Reference" data-keywords="sources references dates papers guides">
+      <summary>
+        <span class="tog" aria-hidden="true"></span>
+        <span class="name">Sources</span>
+        <span class="tag">reference</span>
+      </summary>
+      <div class="body">
+        <ol>
+          <li>Official assessment focus / syllabus / criteria — file, date, section.</li>
+          <li>Subject guide — edition, first assessment year, page/section.</li>
+          <li>Teacher resources — LMS folder, file, date.</li>
+          <li>Teacher mail — sender, subject, date.</li>
+          <li>Past/specimen paper — session, timezone, paper, mark scheme.</li>
+        </ol>
+        <p class="src">Replace this list with the actual sources. Do not cite a source you did not open.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p><b>{{SUBJECT}} {{LEVEL}} // {{ASSESSMENT}} {{EXAM_YEAR}}</b> · compiled from shared resources, guides, mails, and papers. Search with <code>/</code>; expand with the buttons above.</p>
+    <p>Companion tracker: <a href="{{CHECKLIST_FILE}}">{{SUBJECT}} {{LEVEL}} {{ASSESSMENT}} checklist</a> · <a href="../../CHECKLIST_FRAMEWORK.md">checklist framework</a> · <a href="../../NOTES_FRAMEWORK.md">notes framework</a>.</p>
+    <p>Last built: {{BUILD_DATE}}. Progress/notes are not stored; this is a static reference page.</p>
+  </footer>
+
+</main>
+
+<a class="top" href="#index">↑ index</a>
+
+<script>
+(function () {
+  var topics = Array.prototype.slice.call(document.querySelectorAll("details.topic, details.fold"));
+  var q = document.getElementById("q");
+  var results = document.getElementById("results");
+  var searchmeta = document.getElementById("searchmeta");
+  var clear = document.getElementById("clear");
+
+  topics.forEach(function (t) {
+    var nameEl = t.querySelector(".name");
+    t._title = t.dataset.title || (nameEl ? nameEl.textContent.trim() : t.id);
+    t._unit = t.dataset.unit || "Playbook";
+    t._haystack = (
+      t._title + " " +
+      (t.dataset.keywords || "") + " " +
+      t._unit + " " +
+      t.textContent
+    ).toLowerCase();
+  });
+
+  function openTarget(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var p = el;
+    while (p) {
+      if (p.tagName === "DETAILS") p.open = true;
+      p = p.parentElement;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function runSearch() {
+    var raw = q.value.trim().toLowerCase();
+    results.innerHTML = "";
+    if (!raw) {
+      results.classList.remove("show");
+      searchmeta.textContent = "Type to search every topic, or use the index above. Press / to focus.";
+      return;
+    }
+    var terms = raw.split(/\s+/).filter(Boolean);
+    var hits = topics.filter(function (t) {
+      return terms.every(function (term) { return t._haystack.indexOf(term) !== -1; });
+    }).slice(0, 14);
+
+    if (!hits.length) {
+      searchmeta.textContent = 'No matches for "' + q.value.trim() + '". Try a simpler term.';
+      results.classList.remove("show");
+      return;
+    }
+    searchmeta.textContent = hits.length + (hits.length === 14 ? "+" : "") + " matching sections — click to open.";
+    hits.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "result";
+      b.dataset.target = t.id;
+      var unit = document.createElement("span");
+      unit.className = "runit";
+      unit.textContent = t._unit;
+      var title = document.createElement("span");
+      title.className = "rtitle";
+      title.textContent = t._title;
+      b.appendChild(unit);
+      b.appendChild(title);
+      b.addEventListener("click", function () {
+        openTarget(t.id);
+        results.classList.remove("show");
+      });
+      results.appendChild(b);
+    });
+    results.classList.add("show");
+  }
+
+  q.addEventListener("input", runSearch);
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      var first = results.querySelector(".result");
+      if (first) first.click();
+    }
+    if (e.key === "Escape") {
+      q.value = "";
+      runSearch();
+    }
+  });
+  clear.addEventListener("click", function () {
+    q.value = "";
+    runSearch();
+    q.focus();
+  });
+
+  document.addEventListener("click", function (e) {
+    var target = e.target.closest("[data-target]");
+    if (!target) return;
+    var id = target.getAttribute("data-target");
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    openTarget(id);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== q && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-expand]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("data-expand") === "open";
+      Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { d.open = open; });
+    });
+  });
+
+  window.addEventListener("beforeprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+  });
+})();
+</script>
+</body>
+</html>
