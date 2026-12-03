@@ -342,18 +342,21 @@ def check_template(root: Path) -> None:
     check_html(root / "templates" / "exam" / "NOTES_SHELL.html", "notes", root)
 
 
+PLACEHOLDER_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
+
+
 def check_generated(root: Path) -> None:
     for rel in ("COURSES.md", "TEACHER_RESOURCES_INDEX.md"):
         path = root / rel
-        if path.is_file() and "{{" in read_text(path):
+        if path.is_file() and PLACEHOLDER_RE.search(read_text(path)):
             error(f"{rel}: unresolved scaffold placeholder")
     for path in (root / "Exam Syllabus").rglob("*_README.md"):
-        if "{{" in read_text(path):
+        if PLACEHOLDER_RE.search(read_text(path)):
             error(f"{path.relative_to(root)}: unresolved scaffold placeholder")
     for path in (root / "Exam Syllabus").rglob("*.html"):
         if path.name == "index.html":
             continue
-        if "{{" in read_text(path):
+        if PLACEHOLDER_RE.search(read_text(path)):
             error(f"{path.relative_to(root)}: unresolved scaffold placeholder")
 
 
