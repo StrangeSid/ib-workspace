@@ -48,9 +48,10 @@ Mail.app adapter; everything else works on Linux and Windows.
 
 ```bash
 # 1. Clone the template, then point it at your own PRIVATE repo
-git clone <template-url> ib-workspace
+git clone https://github.com/StrangeSid/ib-workspace.git ib-workspace
 cd ib-workspace
-# git remote set-url origin <your-private-repo-url>
+# create a private repo, then:
+git remote set-url origin git@github.com:YOUR-USER/ib-workspace.git
 
 # 2. Create your configuration
 cp workspace.example.json workspace.json          # DP example

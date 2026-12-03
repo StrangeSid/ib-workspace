@@ -29,9 +29,10 @@ The scripts use only the Python standard library. No `pip install` is required.
 ## 1. Clone into a private repo
 
 ```bash
-git clone <template-url> ib-workspace
+git clone https://github.com/StrangeSid/ib-workspace.git ib-workspace
 cd ib-workspace
-git remote set-url origin <your-private-repo-url>
+# create a private repo, then:
+git remote set-url origin git@github.com:YOUR-USER/ib-workspace.git
 ```
 
 Your workspace is **private by default**. Do not fork the public template: a
