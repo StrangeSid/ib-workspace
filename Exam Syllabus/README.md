@@ -1,0 +1,51 @@
+# Exam Syllabus
+
+Assessment packs and the generated hub.
+
+This folder works for MYP and DP. An "assessment" can be a school exam, a unit
+test, an eAssessment, a paper, an oral, a portfolio review, or a criterion task.
+
+## Pack contract
+
+For each subject and assessment, `<ASSESSMENT>/` contains:
+
+| File | Purpose |
+|:--|:--|
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Cascading checklist with saved progress |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Searchable revision page |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Scope ledger: sources, conflicts, status |
+
+Filename rules:
+
+- `CODE`: uppercase letters, digits, underscores (`MATH_AA`, `ENG_A`).
+- `LEVEL`: `MYP1`–`MYP5`, `SL`, `HL`, `AHL`.
+- `ASSESSMENT`: uppercase letters, digits, underscores (`HYE`, `MYE`, `UNIT_2`).
+- No spaces.
+
+## Build sequence
+
+1. Fill the ledger from the newest official sources.
+2. Build the checklist with `../CHECKLIST_FRAMEWORK.md`.
+3. Build the notes with `../NOTES_FRAMEWORK.md`.
+4. Verify both files.
+5. Regenerate the hub:
+
+```bash
+python3 scripts/build_exam_hub.py
+open "Exam Syllabus/index.html"
+```
+
+## Hub
+
+`index.html` is generated. Do not hand-edit it. It scans every
+`*_Checklist.html` and `*_Notes.html` under this folder and links the matching
+ledger.
+
+## Rules
+
+- The checklist and notes are single-file, offline HTML. No external assets.
+- The ledger is the source of truth for scope, source dates, and conflicts.
+- If a level or criterion changes, rebuild the pack; do not silently reuse the old
+  one.
+- Do not put teacher originals here. They belong in the subject's
+  `Direct_Resources/`.
