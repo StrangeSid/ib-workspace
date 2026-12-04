@@ -32,6 +32,7 @@ REQUIRED_ROOT = [
     "DOCS.md",
     "CHECKLIST_FRAMEWORK.md",
     "NOTES_FRAMEWORK.md",
+    "DIAGNOSTIC_FRAMEWORK.md",
     "UPDATE_RESOURCES.md",
     "PUBLISHING.md",
     "LICENSE",
@@ -51,6 +52,7 @@ REQUIRED_ROOT = [
     "templates/subject/Student_Work/README.md",
     "templates/exam/CHECKLIST_SHELL.html",
     "templates/exam/NOTES_SHELL.html",
+    "templates/exam/DIAGNOSTIC_SHELL.html",
     "templates/exam/EXAM_README.md",
     "scripts/scaffold.py",
     "scripts/verify.py",
@@ -204,13 +206,36 @@ def check_html(path: Path, kind: str, root: Path) -> None:
         if "querySelectorAll" not in clean:
             error(f"{rel}: no search JavaScript found")
 
+    elif kind == "diagnostic":
+        for required in ('id="paper"', 'id="scheme"', 'id="export-md"', 'id="export-json"', 'id="reset"', "var QUESTIONS = [", "localStorage"):
+            if required not in clean:
+                error(f"{rel}: missing diagnostic requirement {required!r}")
+        scheme_tag = re.search(r'<details\b[^>]*\bid="scheme"[^>]*>', clean, re.I)
+        if scheme_tag and re.search(r"\bopen\b", scheme_tag.group(0), re.I):
+            error(f"{rel}: diagnostic mark scheme must start closed")
+        if 'data-final="' not in clean or 'data-work="' not in clean:
+            error(f"{rel}: diagnostic answer fields are missing")
+        if "UNIT_NAMES" not in clean:
+            error(f"{rel}: diagnostic UNIT_NAMES map is missing")
+        qids = re.findall(r'"id"\s*:\s*"([^"]+)"', clean)
+        if not qids:
+            error(f"{rel}: diagnostic has no questions")
+        elif len(qids) != len(set(qids)):
+            duplicates = sorted({x for x in qids if qids.count(x) > 1})
+            error(f"{rel}: duplicate diagnostic question ids: {', '.join(duplicates[:8])}")
+
     else:
         error(f"{rel}: unknown HTML kind {kind!r}")
 
 
 def check_html_tree(root: Path, kinds: tuple[str, ...]) -> None:
+    suffixes = {
+        "checklist": "_Checklist.html",
+        "notes": "_Notes.html",
+        "diagnostic": "_Diagnostic.html",
+    }
     for kind in kinds:
-        suffix = "_Checklist.html" if kind == "checklist" else "_Notes.html"
+        suffix = suffixes[kind]
         for path in root.rglob(f"*{suffix}"):
             if ".git" in path.parts:
                 continue
@@ -315,7 +340,7 @@ def check_workspace(root: Path) -> None:
 
         stem = f"{code}_{level}_{assessment_code}"
         exam_dir = root / "Exam Syllabus" / assessment_code
-        for suffix in ("Checklist.html", "Notes.html", "README.md"):
+        for suffix in ("Checklist.html", "Notes.html", "Diagnostic.html", "README.md"):
             path = exam_dir / f"{stem}_{suffix}"
             if not path.exists():
                 warn(f"missing assessment pack file: {path.relative_to(root)}")
@@ -324,22 +349,23 @@ def check_workspace(root: Path) -> None:
     expected_full = {f"{code}_{level}_{assessment_code}" for code, level in expected_stems}
     if exam_dir.is_dir():
         for path in sorted(exam_dir.glob("*.html")):
-            if not path.name.endswith(("_Checklist.html", "_Notes.html")):
+            if not path.name.endswith(("_Checklist.html", "_Notes.html", "_Diagnostic.html")):
                 continue
             base = path.name
-            for suffix in ("_Checklist.html", "_Notes.html"):
+            for suffix in ("_Checklist.html", "_Notes.html", "_Diagnostic.html"):
                 if base.endswith(suffix):
                     base = base[: -len(suffix)]
                     break
             if base not in expected_full:
                 warn(f"orphan assessment pack (no configured subject): {path.relative_to(root)}")
 
-    check_html_tree(root / "Exam Syllabus", ("checklist", "notes"))
+    check_html_tree(root / "Exam Syllabus", ("checklist", "notes", "diagnostic"))
 
 
 def check_template(root: Path) -> None:
     check_html(root / "templates" / "exam" / "CHECKLIST_SHELL.html", "checklist", root)
     check_html(root / "templates" / "exam" / "NOTES_SHELL.html", "notes", root)
+    check_html(root / "templates" / "exam" / "DIAGNOSTIC_SHELL.html", "diagnostic", root)
 
 
 PLACEHOLDER_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")

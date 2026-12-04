@@ -22,7 +22,7 @@ DEFAULT_OUT = EXAM_ROOT / "index.html"
 
 LEVELS = r"(?:MYP[1-5]|SL|HL|AHL|CP)"
 PACK_RE = re.compile(
-    rf"^(?P<code>.+)_(?P<level>{LEVELS})_(?P<exam>.+)_(?P<kind>Checklist|Notes)\.html$"
+    rf"^(?P<code>.+)_(?P<level>{LEVELS})_(?P<exam>.+)_(?P<kind>Checklist|Notes|Diagnostic)\.html$"
 )
 
 
@@ -36,7 +36,7 @@ def title_of(path: Path, fallback: str) -> str:
     if not match:
         return fallback
     title = html.unescape(re.sub(r"\s+", " ", match.group(1)).strip())
-    if re.search(r"[—-]\s*[^—]*\b(?:Checklist|Notes)\b", title, re.I):
+    if re.search(r"[—-]\s*[^—]*\b(?:Checklist|Notes|Diagnostic)\b", title, re.I):
         title = re.sub(r"\s+[—-]\s+.*$", "", title).strip()
     return title or fallback
 
@@ -63,7 +63,7 @@ def rel_link(path: Path) -> str:
 def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
     rows: list[str] = []
     for (exam, code, level), files in sorted(packs.items()):
-        first = files.get("checklist") or files.get("notes")
+        first = files.get("checklist") or files.get("notes") or files.get("diagnostic")
         title = title_of(first, f"{code} {level}") if first else f"{code} {level}"
         ledger = None
         for candidate in (EXAM_ROOT / exam).glob(f"{code}_{level}_{exam}_README.md"):
@@ -80,6 +80,11 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
             if "notes" in files
             else '<span class="none">—</span>'
         )
+        diagnostic = (
+            f'<a class="primary" href="{rel_link(files["diagnostic"])}">diagnostic</a>'
+            if "diagnostic" in files
+            else '<span class="none">—</span>'
+        )
         ledger_link = (
             f'<a href="{rel_link(ledger)}">ledger</a>'
             if ledger is not None
@@ -93,6 +98,7 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
             "<td data-label=\"Assessment\">{exam}</td>"
             "<td data-label=\"Checklist\">{checklist}</td>"
             "<td data-label=\"Notes\">{notes}</td>"
+            "<td data-label=\"Diagnostic\">{diagnostic}</td>"
             "<td data-label=\"Ledger\">{ledger}</td>"
             "</tr>".format(
                 search=html.escape(search, quote=True),
@@ -102,13 +108,14 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
                 exam=html.escape(exam),
                 checklist=checklist,
                 notes=notes,
+                diagnostic=diagnostic,
                 ledger=ledger_link,
             )
         )
 
     if not rows:
         rows.append(
-            '<tr><td colspan="6" class="empty">No assessment packs yet. '
+            '<tr><td colspan="7" class="empty">No assessment packs yet. '
             'Run <code>python3 scripts/scaffold.py</code> and rebuild.</td></tr>'
         )
 
@@ -207,14 +214,14 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
   <header>
     <p class="path">IB Workspace / Exam Syllabus / Assessment Index</p>
     <h1><span class="prompt">&gt;</span>Assessment Packs</h1>
-    <p class="sub">MYP and DP // checklists, notes, and scope ledgers</p>
+    <p class="sub">MYP and DP // checklists, notes, diagnostics, and scope ledgers</p>
     <p class="meta">Generated from packs // {count} packs</p>
     <input id="q" type="search" placeholder="Filter by subject, level, or assessment…" autocomplete="off" aria-label="Filter packs">
     <p class="meta2" id="meta">{count} packs // type to filter</p>
   </header>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Subject</th><th>Level</th><th>Assessment</th><th>Checklist</th><th>Notes</th><th>Ledger</th></tr></thead>
+      <thead><tr><th>Subject</th><th>Level</th><th>Assessment</th><th>Checklist</th><th>Notes</th><th>Diagnostic</th><th>Ledger</th></tr></thead>
       <tbody id="rows">
         {rows}
       </tbody>
