@@ -257,10 +257,13 @@ then repeat.
    `templates/exam/CHECKLIST_SHELL.html`.
 4. **Build the notes.** Follow [NOTES_FRAMEWORK.md](NOTES_FRAMEWORK.md). Start
    from `templates/exam/NOTES_SHELL.html`.
-5. **Verify both files.** Use the framework's verification list. Then run
+5. **Build the diagnostic.** Follow
+   [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md). Start from
+   `templates/exam/DIAGNOSTIC_SHELL.html`; one question per in-scope topic.
+6. **Verify the files.** Use each framework's verification list. Then run
    `python3 scripts/verify.py`.
-6. **Record the result.** Update the ledger: item counts, source conflicts, known
-   gaps, date.
+7. **Record the result.** Update the ledger: item counts, question/mark totals,
+   source conflicts, known gaps, date.
 
 The shells are complete, working pages. Replace the sample content; do not rebuild
 the CSS or JavaScript from scratch.
@@ -286,7 +289,7 @@ hub.
 |:--|:--|
 | A teacher shares a file | Ingest to `Direct_Resources/`, mirror to `Processed_Text/`, update `INDEX.md` |
 | A new mail arrives | Run the sync workflow in [UPDATE_RESOURCES.md](UPDATE_RESOURCES.md) |
-| An assessment is announced | Build or update the checklist and notes; record the scope |
+| An assessment is announced | Build or update the checklist, notes, and diagnostic; record the scope |
 | Work is returned | Store it in `Student_Work/<Task>/`, write `REVIEW.md` |
 | Before an assessment | Use the checklist for coverage; use the notes for retrieval |
 | After an assessment | Update the ledger with what was actually tested; archive the pack |
@@ -339,5 +342,6 @@ Exit code 0 means pass. Warnings are printed but do not fail unless you pass
 - Full replication runbook: [BOOTSTRAP.md](BOOTSTRAP.md)
 - Checklist spec: [CHECKLIST_FRAMEWORK.md](CHECKLIST_FRAMEWORK.md)
 - Notes spec: [NOTES_FRAMEWORK.md](NOTES_FRAMEWORK.md)
+- Diagnostic spec: [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md)
 - Sync spec: [UPDATE_RESOURCES.md](UPDATE_RESOURCES.md)
 - Opt-in publishing audit: [PUBLISHING.md](PUBLISHING.md)

@@ -21,6 +21,7 @@ ib-workspace/
 ├── DOCS.md
 ├── CHECKLIST_FRAMEWORK.md
 ├── NOTES_FRAMEWORK.md
+├── DIAGNOSTIC_FRAMEWORK.md
 ├── UPDATE_RESOURCES.md
 ├── PUBLISHING.md
 ├── COURSES.md
@@ -42,6 +43,7 @@ ib-workspace/
 │   └── exam/
 │       ├── CHECKLIST_SHELL.html
 │       ├── NOTES_SHELL.html
+│       ├── DIAGNOSTIC_SHELL.html
 │       └── EXAM_README.md
 ├── scripts/
 │   ├── scaffold.py
@@ -166,13 +168,14 @@ Rules:
 
 ## 5. Assessment pack contract
 
-For each subject and assessment, `Exam Syllabus/<ASSESSMENT>/` contains three
+For each subject and assessment, `Exam Syllabus/<ASSESSMENT>/` contains four
 files:
 
 | File | Required | Purpose |
 |:--|:--|:--|
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Yes | Cascading checklist with saved progress |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Yes | Searchable revision page |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Yes | Topic-by-topic diagnostic with answer capture and export |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Yes | Scope ledger: sources, dates, conflicts, status |
 
 Filename rules:
@@ -191,8 +194,8 @@ Pack states:
 | `provisional` | Built from incomplete sources; scope may change |
 | `verified` | Sources checked, counts reconcile, verification list passed |
 
-The ledger records the state. The checklist and notes footers record the same
-state and the source conflicts.
+The ledger records the state. The checklist, notes, and diagnostic footers record
+the same state and the source conflicts.
 
 ### Checklist contract
 
@@ -217,6 +220,16 @@ Full spec: `CHECKLIST_FRAMEWORK.md`.
 - DP: AO1–AO4 and command terms. MYP: criteria A–D and strand descriptors.
 - School-specific answer frame if one exists.
 - Full spec: `NOTES_FRAMEWORK.md`.
+
+### Diagnostic contract
+
+- Single self-contained `.html`, no external assets.
+- `QUESTIONS` array: one question per in-scope topic; source line on each.
+- Final-answer input + working textarea per question; autosave in `localStorage`.
+- Mark scheme in a closed `<details>`; self-check, not an official scheme.
+- Local Markdown/JSON export; no network calls.
+- `localStorage` key: `<code>-<level>-<assessment>-<year>-diagnostic-v1`.
+- Full spec: `DIAGNOSTIC_FRAMEWORK.md`.
 
 ---
 

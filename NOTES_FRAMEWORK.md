@@ -10,8 +10,9 @@ resources, guides, and past/specimen papers.
 Start from that file's shell (header, search, index, `<details>` pattern, SVG
 style, JS) and replace the sample content. Do not rebuild the UI from scratch.
 
-**Companion:** `CHECKLIST_FRAMEWORK.md` for progress tracking. Use both when the
-student wants coverage plus full notes.
+**Companions:** `CHECKLIST_FRAMEWORK.md` for progress tracking and
+`DIAGNOSTIC_FRAMEWORK.md` for the topic-by-topic coverage test. Use all three when
+the student wants coverage, reference, and retrieval practice.
 
 ---
 

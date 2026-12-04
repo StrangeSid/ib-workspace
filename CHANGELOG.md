@@ -3,6 +3,17 @@
 All notable changes to the template. Student workspaces should keep their own
 history through commits; this file tracks the reusable system.
 
+## 1.1.0 — 2026-12-04
+
+- Add `DIAGNOSTIC_FRAMEWORK.md` and `templates/exam/DIAGNOSTIC_SHELL.html`.
+- Assessment packs now include a topic-by-topic diagnostic with answer capture,
+  autosave, Markdown/JSON export, and a hidden self-mark scheme.
+- `scaffold.py` generates checklist + notes + diagnostic + ledger per subject.
+- `verify.py` checks diagnostic structure, closed scheme, answer fields, and
+  generated placeholders.
+- `build_exam_hub.py` links diagnostics and shows them in the assessment index.
+- Update README, DOCS, AGENTS, BOOTSTRAP, START_HERE, and Exam Syllabus docs.
+
 ## 1.0.0 — 2026-12-03
 
 Initial public template.

@@ -13,6 +13,7 @@ For each subject and assessment, `<ASSESSMENT>/` contains:
 |:--|:--|
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Cascading checklist with saved progress |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Searchable revision page |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Topic-by-topic diagnostic with answer capture and export |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Scope ledger: sources, conflicts, status |
 
 Filename rules:
@@ -27,8 +28,9 @@ Filename rules:
 1. Fill the ledger from the newest official sources.
 2. Build the checklist with `../CHECKLIST_FRAMEWORK.md`.
 3. Build the notes with `../NOTES_FRAMEWORK.md`.
-4. Verify both files.
-5. Regenerate the hub:
+4. Build the diagnostic with `../DIAGNOSTIC_FRAMEWORK.md`.
+5. Verify the files.
+6. Regenerate the hub:
 
 ```bash
 python3 scripts/build_exam_hub.py
@@ -38,12 +40,12 @@ open "Exam Syllabus/index.html"
 ## Hub
 
 `index.html` is generated. Do not hand-edit it. It scans every
-`*_Checklist.html` and `*_Notes.html` under this folder and links the matching
-ledger.
+`*_Checklist.html`, `*_Notes.html`, and `*_Diagnostic.html` under this folder and
+links the matching ledger.
 
 ## Rules
 
-- The checklist and notes are single-file, offline HTML. No external assets.
+- The checklist, notes, and diagnostic are single-file, offline HTML. No external assets.
 - The ledger is the source of truth for scope, source dates, and conflicts.
 - If a level or criterion changes, rebuild the pack; do not silently reuse the old
   one.

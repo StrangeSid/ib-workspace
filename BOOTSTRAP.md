@@ -13,8 +13,8 @@ Read `AGENTS.md` and `DOCS.md` before starting. This file is the build sequence.
 ## Copy-paste prompt
 
 > You are bootstrapping an IB workspace from the `ib-workspace` template. Read
-> `AGENTS.md`, `DOCS.md`, `BOOTSTRAP.md`, `CHECKLIST_FRAMEWORK.md`, and
-> `NOTES_FRAMEWORK.md` first.
+> `AGENTS.md`, `DOCS.md`, `BOOTSTRAP.md`, `CHECKLIST_FRAMEWORK.md`,
+> `NOTES_FRAMEWORK.md`, and `DIAGNOSTIC_FRAMEWORK.md` first.
 >
 > Ask the student for: programme (MYP/DP), year/level, subjects, assessment code
 > and dates, and school systems (LMS, Exchange). The workspace is private by
@@ -174,6 +174,7 @@ Expected per assessment:
 Exam Syllabus/<ASSESSMENT>/
 ├── <CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html
 ├── <CODE>_<LEVEL>_<ASSESSMENT>_Notes.html
+├── <CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html
 └── <CODE>_<LEVEL>_<ASSESSMENT>_README.md
 ```
 
@@ -364,6 +365,36 @@ Required sections:
 
 ---
 
+## Phase 7b — Diagnostic
+
+**Goal:** a topic-by-topic coverage test with answer capture, export, and a hidden
+self-mark scheme.
+
+Follow `DIAGNOSTIC_FRAMEWORK.md` exactly. Start from
+`templates/exam/DIAGNOSTIC_SHELL.html`.
+
+Required steps:
+
+1. Build a coverage map from the official scope.
+2. Write one question per in-scope topic; combine only when the source does.
+3. Add a source line to every question.
+4. Write the self-mark scheme or criterion frame; keep it hidden.
+5. Replace the `QUESTIONS` array and `UNIT_NAMES`; keep the CSS/JS.
+6. Set the storage key and export filenames.
+7. Verify coverage, counts, persistence, export, and mobile.
+
+### Gate 7b
+
+- [ ] One question per in-scope topic; no out-of-scope question.
+- [ ] Every question has a source line and a mark/criterion allocation.
+- [ ] Header, footer, per-unit, and total counts reconcile.
+- [ ] All answer fields empty on first load; scheme closed.
+- [ ] Type → reload → restored; reset clears fields and storage.
+- [ ] Markdown and JSON exports contain every question and answer.
+- [ ] 390px, print, and console pass.
+
+---
+
 ## Phase 8 — Student work review
 
 **Goal:** every authentic submission has a review.
@@ -435,8 +466,9 @@ programme:        MYP5
 subjects:         8
 assessment:       MYE 2026-27
 workspace:        PASS (verify.py exit 0)
-packs:            8 checklists, 8 notes, 8 ledgers
+packs:            8 checklists, 8 notes, 8 diagnostics, 8 ledgers
 checklist items:  412 total
+diagnostic items: 96 questions / 284 marks
 source conflicts: 2 (recorded in MATH and SCI ledgers)
 provisional:      ARTS (no official focus document yet)
 next step:        ingest sources for Sciences and build the MYE pack
@@ -447,6 +479,7 @@ next step:        ingest sources for Sciences and build the MYE pack
 - [ ] Verifier exits 0.
 - [ ] Hub builds and opens.
 - [ ] Every pack has a ledger.
+- [ ] Every pack has a diagnostic with one question per in-scope topic.
 - [ ] Every conflict is recorded.
 - [ ] Every provisional pack is labelled.
 - [ ] The report is honest about what was not done.
@@ -497,6 +530,7 @@ A bootstrap is complete when:
 - [ ] Every subject has the four folders and an index.
 - [ ] Every subject has an assessment pack (or a documented reason why not).
 - [ ] Every pack has a ledger with sources, conflicts, and status.
+- [ ] Every pack has a diagnostic with one question per in-scope topic.
 - [ ] Checklists and notes pass their framework verification lists.
 - [ ] `verify.py` exits 0.
 - [ ] The hub builds.

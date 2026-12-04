@@ -10,7 +10,8 @@ Read order:
 3. `workspace.json` — the student's programme, subjects, levels, assessment
 4. `BOOTSTRAP.md` — only for first-time setup or a new subject
 5. `UPDATE_RESOURCES.md` — only for a sync run
-6. `CHECKLIST_FRAMEWORK.md` / `NOTES_FRAMEWORK.md` — only for assessment packs
+6. `CHECKLIST_FRAMEWORK.md` / `NOTES_FRAMEWORK.md` / `DIAGNOSTIC_FRAMEWORK.md`
+   — only for assessment packs
 
 ---
 
@@ -129,14 +130,16 @@ Full algorithm and commands: `UPDATE_RESOURCES.md`.
    `CHECKLIST_FRAMEWORK.md`.
 4. Build the notes from `templates/exam/NOTES_SHELL.html` using
    `NOTES_FRAMEWORK.md`.
-5. Run the framework verification lists, then `python3 scripts/verify.py`.
-6. Regenerate the hub with `python3 scripts/build_exam_hub.py`.
-7. Report item counts, section/tool split, source conflicts, and anything the
+5. Build the diagnostic from `templates/exam/DIAGNOSTIC_SHELL.html` using
+   `DIAGNOSTIC_FRAMEWORK.md`; one question per in-scope topic.
+6. Run the framework verification lists, then `python3 scripts/verify.py`.
+7. Regenerate the hub with `python3 scripts/build_exam_hub.py`.
+8. Report item counts, question/mark totals, source conflicts, and anything the
    student must confirm with a teacher.
 
-Never copy a whole textbook into the notes. Never present HL-only or extension
-content as required for an SL/MYP student. Never omit the school's named answer
-frame if one exists.
+Never copy a whole textbook into the notes or diagnostic. Never present HL-only or
+extension content as required for an SL/MYP student. Never omit the school's named
+answer frame if one exists.
 
 ---
 

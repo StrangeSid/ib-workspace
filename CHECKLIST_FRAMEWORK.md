@@ -6,7 +6,8 @@ scope, separates content from cross-cutting tools, and remembers progress locall
 
 **Canonical shell:** `templates/exam/CHECKLIST_SHELL.html`
 
-**Companion:** `NOTES_FRAMEWORK.md` for the full revision page.
+**Companions:** `NOTES_FRAMEWORK.md` for the full revision page and
+`DIAGNOSTIC_FRAMEWORK.md` for the topic-by-topic coverage test.
 
 Use this for any IB programme, subject, level, or assessment: MYP unit tests,
 MYP eAssessment, DP HYE/mocks, Paper 1/2/3, language orals, science practicals,
