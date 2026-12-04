@@ -40,6 +40,7 @@
 - [ ] All units/topics closed on first load.
 - [ ] Persistence and reset tested.
 - [ ] Notes search/index/diagrams/print tested.
+- [ ] Diagnostic questions cover every in-scope topic; scheme hidden; export tested.
 - [ ] Mobile 390px and desktop ~900px tested.
 - [ ] Console clean.
 - [ ] Conflicts recorded in this file and the page footer.
@@ -48,4 +49,5 @@
 
 - `{{CHECKLIST_FILE}}`
 - `{{NOTES_FILE}}`
+- `{{DIAGNOSTIC_FILE}}`
 - This ledger.

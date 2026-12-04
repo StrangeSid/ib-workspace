@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SUBJECT}} {{LEVEL}} — {{ASSESSMENT}} Diagnostic</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f1e8;
+    --panel: #fbfaf4;
+    --ink: #14130d;
+    --dim: #6c695b;
+    --line: #14130d;
+    --hair: #bdb9a7;
+    --hl: #e7e4d5;
+    --accent: #5b2d8e;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 36px 32px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13.5px/1.6 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-variant-ligatures: none;
+  }
+
+  .wrap { max-width: 900px; margin: 0; }
+
+  /* Header */
+  .path {
+    margin: 0 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .prompt { margin-right: 10px; font-weight: 400; color: var(--accent); }
+  .suffix { font-weight: 400; color: var(--dim); }
+  .sub { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
+  .meta {
+    margin: 12px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .meta + .meta { margin-top: 4px; }
+  header { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+  /* Sticky status bar */
+  .statusbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 8px 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { font-size: 13px; color: var(--accent); white-space: pre; }
+  .count { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .savestat { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .btn {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+
+  /* Instructions */
+  .howto { margin-top: 18px; }
+  .howto h2 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .howto ul { margin: 0; padding-left: 20px; }
+  .howto li { margin: 0 0 4px; font-size: 12.5px; }
+  .howto b { font-weight: 700; }
+
+  /* Unit navigation */
+  .unitnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .unitnav a { text-decoration: none; }
+
+  /* Unit sections */
+  section.unit { margin-top: 30px; scroll-margin-top: 70px; }
+  .unithead {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .uidx { font-weight: 400; color: var(--dim); }
+  .uname { flex: 1; }
+  .ucount { font-size: 11px; font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+  /* Question blocks */
+  .q { padding: 16px 0 24px; border-top: 1px solid var(--hair); }
+  .unithead + .q { border-top: 0; padding-top: 6px; }
+  .qmeta {
+    margin: 0 0 4px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--dim);
+  }
+  .qnum { font-weight: 700; color: var(--ink); }
+  .qlevel.ahl { color: var(--accent); font-weight: 700; }
+  .qtitle { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .qbody { max-width: 100%; overflow-wrap: break-word; }
+  .qbody p { margin: 0 0 8px; }
+  .qbody ol, .qbody ul { margin: 6px 0 8px 0; padding-left: 24px; }
+  .qbody li { margin: 4px 0; }
+  .qsrc {
+    margin: 12px 0 0;
+    padding-top: 6px;
+    border-top: 1px dotted var(--hair);
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+
+  /* Answer area */
+  .ans { margin-top: 12px; }
+  .flabel {
+    display: block;
+    margin: 10px 0 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .ans input[type="text"], .ans textarea {
+    display: block;
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+  }
+  .ans input[type="text"]::placeholder, .ans textarea::placeholder { color: var(--dim); opacity: 1; }
+  .ans textarea { resize: vertical; min-height: 110px; }
+
+  /* Mark scheme */
+  #scheme { margin-top: 34px; border-top: 1px solid var(--line); }
+  #scheme > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 2px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  #scheme > summary::-webkit-details-marker { display: none; }
+  #scheme > summary:hover { background: var(--hl); }
+  .stog { font-size: 11.5px; font-weight: 700; }
+  .stog.closed { color: var(--dim); }
+  .stog.open { display: none; color: var(--accent); }
+  #scheme[open] .stog.closed { display: none; }
+  #scheme[open] .stog.open { display: inline; }
+  .swarn {
+    margin: 4px 0 14px;
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
+    font-size: 12.5px;
+  }
+  .swarn b { font-weight: 700; }
+  .sq { padding: 12px 0 16px; border-top: 1px solid var(--hair); }
+  .sq:first-of-type { border-top: 0; }
+  .sqmeta { margin: 0 0 6px; font-size: 11px; color: var(--dim); }
+  .sqbody p { margin: 0 0 6px; }
+
+  /* Footer */
+  footer {
+    display: grid;
+    gap: 5px;
+    margin-top: 36px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--dim);
+  }
+  footer b { color: var(--ink); font-weight: 700; }
+
+  /* Focus */
+  a:focus-visible, button:focus-visible, summary:focus-visible,
+  input:focus-visible, textarea:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 20px 14px 48px; }
+    h1 { font-size: 22px; }
+    .statusbar { gap: 5px 10px; }
+    .bar { font-size: 12px; }
+    .qtitle { font-size: 14px; }
+  }
+  @media (pointer: coarse) {
+    .ans input[type="text"], .ans textarea { font-size: 16px; }
+  }
+
+  /* Print: paper sheet, black on white */
+  @media print {
+    body { background: #fff; color: #000; padding: 0; font-size: 10pt; }
+    .statusbar, .unitnav, #scheme { display: none !important; }
+    a { color: #000; text-decoration: none; }
+    .unithead { border-color: #000; break-after: avoid; }
+    .q { border-color: #000; break-inside: avoid; page-break-inside: avoid; padding: 10px 0 16px; }
+    .qsrc { border-color: #000; }
+    .swarn { border-color: #000; background: #fff; }
+    .ans input[type="text"], .ans textarea { border: 1px solid #000; background: #fff; color: #000; }
+    footer { border-color: #000; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="path">{{PROGRAMME}} / {{LEVEL}} / {{ASSESSMENT}} / diagnostic</p>
+    <h1><span class="prompt">&gt;</span>{{SUBJECT}} <span class="suffix">// {{ASSESSMENT}} Diagnostic</span></h1>
+    <p class="sub">{{EXAM_LABEL}} // topic-by-topic diagnostic</p>
+    <p class="meta">Scope // {{SCOPE_SUMMARY}}</p>
+    <p class="meta">Format // {{SECTIONS}}</p>
+    <p class="meta">Diagnostic // <span id="qcount">0</span> questions · <span id="tmarks">0</span> marks · suggested one or two sessions</p>
+    <p class="meta">Status // coverage check, not a predicted paper; self-mark against the scheme when done</p>
+  </header>
+
+  <div class="statusbar" role="region" aria-label="Progress and controls">
+    <span class="bar" id="bar" aria-hidden="true">[........................]</span>
+    <span class="count" id="count" aria-live="polite">00/03</span>
+    <span class="savestat" id="savestat" aria-live="polite">not saved yet</span>
+    <button class="btn" id="export-md" type="button">[ export .md ]</button>
+    <button class="btn" id="export-json" type="button">[ export .json ]</button>
+    <button class="btn" id="reset" type="button">[ reset ]</button>
+  </div>
+
+  <section class="howto" aria-label="Instructions">
+    <h2>Instructions</h2>
+    <ul>
+      <li>Answer in the boxes — <b>FINAL ANSWER(S)</b> is one line; <b>WORKING</b> takes as much space as you need.</li>
+      <li>Show working — method marks survive slips; bare answers do not.</li>
+      <li>Label parts (a), (b), (c) in both boxes so your export stays readable.</li>
+      <li>For diagrams or sketches, describe the key features in WORKING; attach a photo when you send the export if you prefer.</li>
+      <li>Use plain text for notation: <code>^</code> for powers, <code>sqrt()</code> for roots, and label exact values.</li>
+      <li>Autosave — answers save in this browser a moment after you stop typing. One browser, one device.</li>
+      <li>Export — <b>[ export .md ]</b> gives a readable sheet; <b>[ export .json ]</b> gives raw data. Both download locally; nothing is sent anywhere.</li>
+      <li>Mark scheme — at the bottom. Do not open it until you have finished the whole diagnostic.</li>
+    </ul>
+  </section>
+
+  <nav class="unitnav" id="unitnav" aria-label="Jump to unit"></nav>
+
+  <div id="paper">
+    <noscript><p style="margin-top:18px">JavaScript is off — the questions cannot render. Enable JavaScript and reload.</p></noscript>
+  </div>
+
+  <details id="scheme">
+    <summary><span class="stog closed">[ show mark scheme ]</span><span class="stog open">[ hide mark scheme ]</span></summary>
+    <div class="sbody">
+      <p class="swarn"><b>Do not open until you have finished the whole diagnostic.</b> Export your answers first. Then mark line by line — credit method marks or criterion strands, log every topic that leaked marks, and re-test those topics before the assessment.</p>
+      <div id="schemelist"></div>
+    </div>
+  </details>
+
+  <footer>
+    <p><b>Content //</b> <span id="footcount">0 questions</span>. One question per in-scope topic; this is a coverage check, not a predicted paper.</p>
+    <p><b>Storage //</b> answers stay in this browser under a single storage key until you press [ reset ]; clearing browser data also removes them. Export before switching devices or browsers.</p>
+    <p><b>Source //</b> {{SOURCE}}</p>
+    <p><b>Companion //</b> <a href="{{CHECKLIST_FILE}}">checklist</a> · <a href="{{NOTES_FILE}}">notes</a> · <a href="{{LEDGER_FILE}}">scope ledger</a></p>
+    <p><b>Built //</b> {{BUILD_DATE}} · diagnostic shell; replace the sample questions and scheme.</p>
+  </footer>
+
+</main>
+
+<script>
+var QUESTIONS = [
+  {
+    "id": "1.1",
+    "topic": "1.1",
+    "unit": 1,
+    "level": "{{LEVEL}}",
+    "marks": 2,
+    "title": "Define the core term",
+    "body": "<p>Define the term <b>core concept</b> and give one example.</p>",
+    "scheme": "<p><b>Definition //</b> the official meaning. <b>Example //</b> a correct, specific example. <b>2 marks.</b></p>",
+    "source": "Sample item. Replace with an official or teacher-sourced question."
+  },
+  {
+    "id": "1.2",
+    "topic": "1.2",
+    "unit": 1,
+    "level": "{{LEVEL}}",
+    "marks": 3,
+    "title": "Apply the method",
+    "body": "<p>Apply the method to the case below and show your working.</p><p><b>Case //</b> replace with the stimulus.</p>",
+    "scheme": "<p><b>Method //</b> state the formula or frame. <b>Working //</b> substitute and solve. <b>Answer //</b> include units or a conclusion. <b>3 marks.</b></p>",
+    "source": "Sample item. Replace with an official or teacher-sourced question."
+  },
+  {
+    "id": "2.1",
+    "topic": "2.1",
+    "unit": 2,
+    "level": "{{LEVEL}}",
+    "marks": 4,
+    "title": "Evaluate with criteria",
+    "body": "<p>Evaluate the claim using two criteria and reach a judgement.</p>",
+    "scheme": "<p><b>Criterion 1 //</b> apply and explain. <b>Criterion 2 //</b> apply and explain. <b>Judgement //</b> weigh and conclude. <b>4 marks.</b></p>",
+    "source": "Sample item. Replace with an official or teacher-sourced question."
+  }
+];
+
+(function () {
+  "use strict";
+
+  var KEY = "{{DIAG_KEY}}" || "diagnostic-v1";
+  var EXPORT_TITLE = "{{SUBJECT_JS}} {{LEVEL}} // {{ASSESSMENT}} Diagnostic";
+  var EXPORT_YEAR = "{{EXAM_YEAR_JS}}";
+  var FILE_BASE = "{{DIAG_SLUG}}";
+  var BAR_CELLS = 24;
+  var UNIT_NAMES = {
+    1: "Foundations",
+    2: "Application"
+  };
+
+  var paper = document.getElementById("paper");
+  var schemeList = document.getElementById("schemelist");
+  var barEl = document.getElementById("bar");
+  var countEl = document.getElementById("count");
+  var saveEl = document.getElementById("savestat");
+
+  var state = { answers: {}, updatedAt: null };
+  var storageOK = true;
+  var saveTimer = null;
+
+  try {
+    if (typeof localStorage === "undefined" || localStorage === null) storageOK = false;
+  } catch (e) { storageOK = false; }
+
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+
+  function slug(t) { return String(t).replace(/\./g, "-"); }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function clock(ts) {
+    var d = new Date(ts);
+    return two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
+  }
+
+  function stamp(d) {
+    return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "-" +
+      two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds());
+  }
+
+  function setStatus(text) { saveEl.textContent = text; }
+
+  /* ---- render ---- */
+
+  function cardHTML(q) {
+    var fid = "f-" + slug(q.id);
+    var wid = "w-" + slug(q.id);
+    var lvl = q.level || "";
+    var lvlClass = (lvl === "AHL" || lvl === "HL") ? " ahl" : "";
+    return "" +
+      '<article class="q" id="q-' + slug(q.id) + '">' +
+        '<p class="qmeta"><span class="qnum">Q' + two(q.no) + '</span> // ' +
+          '<span class="qtopic">' + esc(q.topic) + '</span> // ' +
+          '<span class="qlevel' + lvlClass + '">' + esc(lvl) + '</span> // ' +
+          '<span class="qmarks">' + q.marks + ' marks</span></p>' +
+        '<h3 class="qtitle">' + esc(q.title) + '</h3>' +
+        '<div class="qbody">' + q.body + '</div>' +
+        '<p class="qsrc">Source // ' + esc(q.source) + '</p>' +
+        '<div class="ans">' +
+          '<label class="flabel" for="' + fid + '">FINAL ANSWER(S)</label>' +
+          '<input type="text" id="' + fid + '" data-final="' + esc(q.id) + '" autocomplete="off" spellcheck="false" placeholder="final answer(s) only — label parts (a), (b) …">' +
+          '<label class="flabel" for="' + wid + '">WORKING</label>' +
+          '<textarea id="' + wid + '" data-work="' + esc(q.id) + '" rows="6" spellcheck="false" placeholder="working — label parts (a), (b) … · formula → substitution → answer"></textarea>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderQuestions() {
+    var html = "";
+    Object.keys(UNIT_NAMES).map(Number).sort(function (a, b) { return a - b; }).forEach(function (u) {
+      var qs = QUESTIONS.filter(function (q) { return q.unit === u; });
+      if (!qs.length) return;
+      html += '<section class="unit" id="unit-' + u + '">' +
+        '<h2 class="unithead"><span class="uidx">Unit 0' + u + ' //</span>' +
+        '<span class="uname">' + UNIT_NAMES[u] + '</span>' +
+        '<span class="ucount" id="ucount-' + u + '">00/' + two(qs.length) + '</span></h2>';
+      qs.forEach(function (q) { html += cardHTML(q); });
+      html += '</section>';
+    });
+    paper.innerHTML = html;
+  }
+
+  function renderScheme() {
+    var html = "";
+    QUESTIONS.forEach(function (q) {
+      html += '<div class="sq">' +
+        '<p class="sqmeta"><span class="qnum">Q' + two(q.no) + '</span> // ' +
+          '<span class="qtopic">' + esc(q.topic) + '</span> // <span class="qmarks">' + q.marks + ' marks</span> // ' +
+          esc(q.title) + '</p>' +
+        '<div class="sqbody">' + q.scheme + '</div>' +
+      '</div>';
+    });
+    schemeList.innerHTML = html;
+  }
+
+  /* ---- progress ---- */
+
+  function isAnswered(q) {
+    var a = state.answers[q.id];
+    if (!a) return false;
+    var f = typeof a.final === "string" ? a.final.trim() : "";
+    var w = typeof a.work === "string" ? a.work.trim() : "";
+    return !!(f || w);
+  }
+
+  function answeredCount() {
+    var n = 0;
+    QUESTIONS.forEach(function (q) { if (isAnswered(q)) n++; });
+    return n;
+  }
+
+  function renderProgress() {
+    var total = QUESTIONS.length;
+    var done = answeredCount();
+    var filled = total ? Math.round((done / total) * BAR_CELLS) : 0;
+    barEl.textContent = "[" + "#".repeat(filled) + ".".repeat(BAR_CELLS - filled) + "]";
+    countEl.textContent = two(done) + "/" + two(total);
+    Object.keys(UNIT_NAMES).forEach(function (u) {
+      var el = document.getElementById("ucount-" + u);
+      if (!el) return;
+      var qs = QUESTIONS.filter(function (q) { return q.unit === Number(u); });
+      var d = 0;
+      qs.forEach(function (q) { if (isAnswered(q)) d++; });
+      el.textContent = two(d) + "/" + two(qs.length);
+    });
+  }
+
+  function renderMeta() {
+    var totalMarks = QUESTIONS.reduce(function (s, q) { return s + (Number(q.marks) || 0); }, 0);
+    var qc = document.getElementById("qcount");
+    var tm = document.getElementById("tmarks");
+    var fc = document.getElementById("footcount");
+    if (qc) qc.textContent = String(QUESTIONS.length);
+    if (tm) tm.textContent = String(totalMarks);
+    if (fc) fc.textContent = QUESTIONS.length + " questions, " + totalMarks + " marks";
+  }
+
+  function renderUnitNav() {
+    var nav = document.getElementById("unitnav");
+    if (!nav) return;
+    Object.keys(UNIT_NAMES).map(Number).sort(function (a, b) { return a - b; }).forEach(function (u) {
+      if (!QUESTIONS.some(function (q) { return q.unit === u; })) return;
+      var a = document.createElement("a");
+      a.className = "btn";
+      a.href = "#unit-" + u;
+      a.textContent = "[ Unit 0" + u + " · " + UNIT_NAMES[u].toLowerCase() + " ]";
+      nav.appendChild(a);
+    });
+  }
+
+  /* ---- persistence ---- */
+
+  function restore() {
+    if (!storageOK) return;
+    var parsed = null;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) parsed = JSON.parse(raw);
+    } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== "object" || !parsed.answers || typeof parsed.answers !== "object") return;
+    QUESTIONS.forEach(function (q) {
+      var a = parsed.answers[q.id];
+      if (!a || typeof a !== "object") return;
+      var f = typeof a.final === "string" ? a.final : "";
+      var w = typeof a.work === "string" ? a.work : "";
+      if (f || w) state.answers[q.id] = { final: f, work: w };
+    });
+    if (typeof parsed.updatedAt === "number") state.updatedAt = parsed.updatedAt;
+  }
+
+  function fillFields() {
+    QUESTIONS.forEach(function (q) {
+      var a = state.answers[q.id];
+      var f = document.getElementById("f-" + slug(q.id));
+      var w = document.getElementById("w-" + slug(q.id));
+      if (f) f.value = a && typeof a.final === "string" ? a.final : "";
+      if (w) w.value = a && typeof a.work === "string" ? a.work : "";
+    });
+  }
+
+  function hasAnswers() { return answeredCount() > 0; }
+
+  function doSave() {
+    saveTimer = null;
+    if (!storageOK) { setStatus("autosave blocked"); return; }
+    state.updatedAt = Date.now();
+    try {
+      if (!hasAnswers()) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, JSON.stringify({ answers: state.answers, updatedAt: state.updatedAt }));
+      setStatus("saved " + clock(state.updatedAt));
+    } catch (e) {
+      storageOK = false;
+      setStatus("autosave blocked");
+    }
+  }
+
+  function scheduleSave() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(doSave, 200);
+  }
+
+  paper.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var fid = t.getAttribute("data-final");
+    var wid = t.getAttribute("data-work");
+    if (fid === null && wid === null) return;
+    var id = fid !== null ? fid : wid;
+    var a = state.answers[id];
+    if (!a) a = state.answers[id] = { final: "", work: "" };
+    if (fid !== null) a.final = t.value;
+    else a.work = t.value;
+    if (!a.final && !a.work) delete state.answers[id];
+    scheduleSave();
+    renderProgress();
+  });
+
+  window.addEventListener("beforeunload", function () {
+    if (saveTimer) { clearTimeout(saveTimer); doSave(); }
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    var done = answeredCount();
+    var msg = done
+      ? "Clear all " + done + " answered question(s) from this browser? This cannot be undone."
+      : "Nothing is answered yet. Clear the form and stored data anyway?";
+    if (!window.confirm(msg)) return;
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    state.answers = {};
+    state.updatedAt = null;
+    if (storageOK) {
+      try { localStorage.removeItem(KEY); } catch (e) { storageOK = false; }
+    }
+    QUESTIONS.forEach(function (q) {
+      var f = document.getElementById("f-" + slug(q.id));
+      var w = document.getElementById("w-" + slug(q.id));
+      if (f) f.value = "";
+      if (w) w.value = "";
+    });
+    renderProgress();
+    setStatus("cleared");
+  });
+
+  /* ---- export ---- */
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime + ";charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+  }
+
+  function answerText(s) {
+    var v = (s || "").replace(/\r\n/g, "\n").trim();
+    return v ? v : "(not answered)";
+  }
+
+  function exportMarkdown() {
+    var now = new Date();
+    var out = [];
+    out.push("# " + EXPORT_TITLE);
+    out.push("");
+    out.push(EXPORT_YEAR + " — diagnostic, not a predicted paper.");
+    out.push("");
+    out.push("- exported: " + now.toString());
+    out.push("- answered: " + answeredCount() + "/" + QUESTIONS.length);
+    out.push("");
+    out.push("---");
+    QUESTIONS.forEach(function (q) {
+      var a = state.answers[q.id] || { final: "", work: "" };
+      out.push("");
+      out.push("## Q" + two(q.no) + " // " + q.topic + " — " + q.title + " [" + q.level + " // " + q.marks + " marks]");
+      out.push("");
+      out.push("source: " + q.source);
+      out.push("");
+      out.push("FINAL ANSWER(S):");
+      out.push("");
+      out.push(answerText(a.final));
+      out.push("");
+      out.push("WORKING:");
+      out.push("");
+      out.push(answerText(a.work));
+      out.push("");
+    });
+    download(FILE_BASE + "-diagnostic-" + stamp(now) + ".md", out.join("\n"), "text/markdown");
+  }
+
+  function exportJSON() {
+    var now = new Date();
+    var payload = {
+      meta: {
+        title: EXPORT_TITLE,
+        year: EXPORT_YEAR,
+        note: "diagnostic, not a predicted paper",
+        exportedAt: now.toISOString(),
+        answered: answeredCount(),
+        total: QUESTIONS.length,
+        storageKey: KEY,
+        topics: QUESTIONS.map(function (q) {
+          return { id: q.id, topic: q.topic, unit: q.unit, level: q.level, marks: q.marks, title: q.title };
+        })
+      },
+      state: { answers: state.answers, updatedAt: state.updatedAt }
+    };
+    download(FILE_BASE + "-diagnostic-" + stamp(now) + ".json", JSON.stringify(payload, null, 2), "application/json");
+  }
+
+  document.getElementById("export-md").addEventListener("click", exportMarkdown);
+  document.getElementById("export-json").addEventListener("click", exportJSON);
+
+  /* ---- init ---- */
+
+  QUESTIONS.forEach(function (q, i) { q.no = i + 1; });
+  renderMeta();
+  renderUnitNav();
+  restore();
+  renderQuestions();
+  renderScheme();
+  fillFields();
+  renderProgress();
+
+  if (!storageOK) setStatus("autosave blocked");
+  else if (state.updatedAt && hasAnswers()) setStatus("restored // saved " + clock(state.updatedAt));
+  else if (state.updatedAt) setStatus("last saved " + clock(state.updatedAt));
+  else setStatus("not saved yet");
+})();
+</script>
+</body>
+</html>
