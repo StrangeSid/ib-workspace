@@ -207,7 +207,7 @@ def check_html(path: Path, kind: str, root: Path) -> None:
             error(f"{rel}: no search JavaScript found")
 
     elif kind == "diagnostic":
-        for required in ('id="paper"', 'id="scheme"', 'id="export-md"', 'id="export-json"', 'id="reset"', "var QUESTIONS = [", "localStorage"):
+        for required in ('id="paper"', 'id="scheme"', 'id="export-md"', 'id="export-json"', 'id="reset"', "var QUESTIONS = [", "localStorage", 'data-part="', 'class="parts"', 'function partLabels', 'function formatMath'):
             if required not in clean:
                 error(f"{rel}: missing diagnostic requirement {required!r}")
         scheme_tag = re.search(r'<details\b[^>]*\bid="scheme"[^>]*>', clean, re.I)
@@ -228,6 +228,67 @@ def check_html(path: Path, kind: str, root: Path) -> None:
         error(f"{rel}: unknown HTML kind {kind!r}")
 
 
+
+
+def check_pack_nav(path: Path, root: Path) -> None:
+    """Check the cross-nav on a generated checklist/notes/diagnostic page."""
+    text = read_text(path)
+    if PLACEHOLDER_RE.search(text):
+        return
+    rel = path.relative_to(root)
+    match = re.search(r'<nav\b[^>]*class="pack-nav"[^>]*>(.*?)</nav>', text, re.I | re.S)
+    if not match:
+        error(f"{rel}: missing .pack-nav")
+        return
+    nav = match.group(1)
+    anchors = re.findall(r"<a\b[^>]*>", nav, re.I)
+    hrefs: list[str] = []
+    current: list[str] = []
+    for anchor in anchors:
+        href_match = re.search(r'href\s*=\s*"([^"]+)"', anchor, re.I)
+        if not href_match:
+            continue
+        href = href_match.group(1)
+        hrefs.append(href)
+        if re.search(r'aria-current\s*=\s*"page"', anchor, re.I):
+            current.append(href)
+    base = re.sub(r"_(?:Checklist|Notes|Diagnostic)\.html$", "", path.name)
+    expected = {
+        "../index.html",
+        f"{base}_Checklist.html",
+        f"{base}_Notes.html",
+        f"{base}_Diagnostic.html",
+        f"{base}_README.md",
+    }
+    for want in sorted(expected):
+        if want not in hrefs:
+            error(f"{rel}: .pack-nav missing link {want!r}")
+    if len(current) != 1:
+        error(f"{rel}: expected exactly one aria-current=\"page\" link, found {len(current)}")
+    elif current[0] != path.name:
+        error(f"{rel}: aria-current points to {current[0]!r}, expected {path.name!r}")
+    for href in hrefs:
+        if href.startswith(("http:", "https:", "mailto:", "#")):
+            if href.startswith(("http:", "https:")):
+                error(f"{rel}: external link in .pack-nav: {href}")
+            continue
+        target = (path.parent / href).resolve()
+        if not target.exists():
+            error(f"{rel}: dead .pack-nav link {href!r}")
+
+
+def check_hub_nav(root: Path) -> None:
+    index = root / "Exam Syllabus" / "index.html"
+    if not index.is_file():
+        return
+    text = read_text(index)
+    if 'class="hub-nav"' not in text:
+        error("Exam Syllabus/index.html: missing .hub-nav")
+    for href in ("../README.md", "../DOCS.md", "../START_HERE.md", "README.md"):
+        if f'href="{href}"' not in text:
+            error(f"Exam Syllabus/index.html: .hub-nav missing link {href!r}")
+
+
 def check_html_tree(root: Path, kinds: tuple[str, ...]) -> None:
     suffixes = {
         "checklist": "_Checklist.html",
@@ -240,6 +301,7 @@ def check_html_tree(root: Path, kinds: tuple[str, ...]) -> None:
             if ".git" in path.parts:
                 continue
             check_html(path, kind, root)
+            check_pack_nav(path, root)
 
 
 def check_subject(root: Path, subject: dict) -> None:
@@ -360,6 +422,7 @@ def check_workspace(root: Path) -> None:
                 warn(f"orphan assessment pack (no configured subject): {path.relative_to(root)}")
 
     check_html_tree(root / "Exam Syllabus", ("checklist", "notes", "diagnostic"))
+    check_hub_nav(root)
 
 
 def check_template(root: Path) -> None:

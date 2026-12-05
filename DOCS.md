@@ -175,7 +175,7 @@ files:
 |:--|:--|:--|
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Yes | Cascading checklist with saved progress |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Yes | Searchable revision page |
-| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Yes | Topic-by-topic diagnostic with answer capture and export |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Yes | Topic-by-topic diagnostic: one final-answer box per part, shared working box, export |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Yes | Scope ledger: sources, dates, conflicts, status |
 
 Filename rules:
@@ -225,9 +225,28 @@ Full spec: `CHECKLIST_FRAMEWORK.md`.
 
 - Single self-contained `.html`, no external assets.
 - `QUESTIONS` array: one question per in-scope topic; source line on each.
-- Final-answer input + working textarea per question; autosave in `localStorage`.
+- One final-answer input per part (`(a)`, `(b)`, …); one shared working textarea per
+  question. Part labels auto-derive from the first `<ol>` or an optional `parts`
+  array.
+- Equations use `.math`/`.frac`/`.eq` with a system math/serif stack; no external
+  math library.
 - Mark scheme in a closed `<details>`; self-check, not an official scheme.
 - Local Markdown/JSON export; no network calls.
+
+### Pack navigation contract
+
+- Every checklist, notes and diagnostic page carries the same `.pack-nav` immediately
+  inside `<main class="wrap">`, before the header.
+- The nav links `[ assessment index ]` to `../index.html`, then the sibling
+  `_Checklist.html`, `_Notes.html`, `_Diagnostic.html`, and `_README.md` ledger.
+- The current page is marked `aria-current="page"`; links are relative and open in
+  the same tab. The nav is hidden in print.
+- `scripts/scaffold.py` renders the nav into each generated pack page.
+- `scripts/build_exam_hub.py` generates the hub with a `.hub-nav` to the workspace
+  README, `DOCS.md`, `START_HERE.md`, and `Exam Syllabus/README.md`.
+- `scripts/verify.py` checks the nav, current-page state, dead links, and hub nav.
+- Adding or renaming a pack means updating the template/scaffold output, the hub,
+  and all sibling navs; then run `verify.py` and `build_exam_hub.py`.
 - `localStorage` key: `<code>-<level>-<assessment>-<year>-diagnostic-v1`.
 - Full spec: `DIAGNOSTIC_FRAMEWORK.md`.
 

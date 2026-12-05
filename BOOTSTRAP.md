@@ -367,7 +367,7 @@ Required sections:
 
 ## Phase 7b — Diagnostic
 
-**Goal:** a topic-by-topic coverage test with answer capture, export, and a hidden
+**Goal:** a topic-by-topic coverage test with one answer box per part, shared working, export, and a hidden
 self-mark scheme.
 
 Follow `DIAGNOSTIC_FRAMEWORK.md` exactly. Start from

@@ -211,10 +211,47 @@
     body { padding: 0; background: #fff; color: #000; font-size: 11px; }
     details { break-inside: avoid; }
   }
+
+  /* Assessment-pack cross-nav */
+  .pack-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin: 0 0 18px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--hair);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .pack-nav a {
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    color: var(--dim);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pack-nav a:hover, .pack-nav a:focus-visible {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--hl);
+  }
+  .pack-nav a[aria-current="page"] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  @media print { .pack-nav { display: none; } }
 </style>
 </head>
 <body>
 <main class="wrap">
+<nav class="pack-nav" aria-label="Assessment pack navigation">
+  <a href="../index.html">[ assessment index ]</a>
+  <a href="{{CHECKLIST_FILE}}">[ checklist ]</a>
+  <a href="{{NOTES_FILE}}" aria-current="page">[ notes ]</a>
+  <a href="{{DIAGNOSTIC_FILE}}">[ diagnostic ]</a>
+  <a href="{{LEDGER_FILE}}">[ ledger ]</a>
+</nav>
+
 
   <header>
     <p class="path">{{PROGRAMME}} / {{LEVEL}} / {{ASSESSMENT}} // revision notes</p>

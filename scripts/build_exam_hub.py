@@ -198,7 +198,26 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
   a.primary {{ border-color: var(--accent); color: var(--accent); }}
   a.primary:hover {{ background: var(--accent); color: var(--bg); }}
   .empty {{ padding: 18px 8px; color: var(--dim); font-size: 12px; }}
+  .hub-nav {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin: 0 0 18px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--hair);
+    font-size: 11px;
+    line-height: 1.4;
+  }}
+  .hub-nav a {{
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    color: var(--dim);
+    text-decoration: none;
+    white-space: nowrap;
+  }}
+  .hub-nav a:hover, .hub-nav a:focus-visible {{ color: var(--ink); border-color: var(--line); background: var(--hl); }}
   footer {{ margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 10.5px; color: var(--dim); }}
+  @media print {{ .hub-nav {{ display: none; }} }}
   @media (max-width: 720px) {{
     body {{ padding: 22px 14px 56px; }}
     thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
@@ -211,6 +230,12 @@ def render(packs: dict[tuple[str, str, str], dict[str, Path]]) -> str:
 </head>
 <body>
 <main class="wrap">
+  <nav class="hub-nav" aria-label="Workspace navigation">
+    <a href="../README.md">[ workspace README ]</a>
+    <a href="../DOCS.md">[ docs ]</a>
+    <a href="../START_HERE.md">[ start here ]</a>
+    <a href="README.md">[ exam syllabus README ]</a>
+  </nav>
   <header>
     <p class="path">IB Workspace / Exam Syllabus / Assessment Index</p>
     <h1><span class="prompt">&gt;</span>Assessment Packs</h1>

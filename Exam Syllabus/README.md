@@ -13,7 +13,7 @@ For each subject and assessment, `<ASSESSMENT>/` contains:
 |:--|:--|
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Cascading checklist with saved progress |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Searchable revision page |
-| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Topic-by-topic diagnostic with answer capture and export |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Topic-by-topic diagnostic: one final-answer box per part, one shared working box, autosave, export |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Scope ledger: sources, conflicts, status |
 
 Filename rules:
@@ -42,6 +42,23 @@ open "Exam Syllabus/index.html"
 `index.html` is generated. Do not hand-edit it. It scans every
 `*_Checklist.html`, `*_Notes.html`, and `*_Diagnostic.html` under this folder and
 links the matching ledger.
+
+## Navigation contract
+
+- Every pack page is self-contained but not isolated. Immediately inside
+  `<main class="wrap">`, before the header, include the shared `.pack-nav` bar:
+  `[ assessment index ]`, `[ checklist ]`, `[ notes ]`, `[ diagnostic ]`,
+  `[ ledger ]`.
+- `[ assessment index ]` points to `../index.html`. Sibling links point to the
+  matching `_Checklist.html`, `_Notes.html`, `_Diagnostic.html`, and `_README.md`
+  in the same pack folder.
+- Mark the current page with `aria-current="page"`. Use relative links in the same
+  tab; do not use `target="_blank"`.
+- The generated hub (`index.html`) carries a `.hub-nav` to the workspace README,
+  `DOCS.md`, `START_HERE.md`, and this folder's README.
+- The nav is keyboard-usable and hidden in print.
+- If a pack file is added or renamed, update the shell/nav, regenerate the hub,
+  and run `python3 scripts/verify.py`.
 
 ## Rules
 

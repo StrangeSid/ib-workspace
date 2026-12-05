@@ -101,6 +101,10 @@ under every topic.
   - Cascading dropdowns: each unit is a `<details>` containing topic `<details>`,
     which contain the items.
   - Tools/frameworks get their own collapsible section at the same level as units.
+  - Cross-nav: the shared `.pack-nav` bar immediately inside `<main class="wrap">`,
+    before the header. Link `[ assessment index ]` to `../index.html`, then the
+    sibling checklist, notes, diagnostic, and ledger. Mark the current page with
+    `aria-current="page"`; relative links only; same tab.
   - Footer: exclusions, format caveats, source, persistence note.
 - All units and topics closed by default. Never ship with `open` attributes.
 
@@ -169,8 +173,12 @@ under every topic.
 9. **Assessment structure:** confirmed duration, sections, marks/criteria match the
    latest teacher mail; stale caveats removed.
 10. **Ledger:** totals and conflicts recorded in the assessment README.
+11. **Navigation:** `.pack-nav` is present before the header; the index, sibling
+    checklist/notes/diagnostic/ledger links resolve; the current page has
+    `aria-current="page"`; no external assets or new-tab links.
 
-Report: file path, item total, unit/tool split, and any source conflicts.
+Report: file path, item total, unit/tool split, navigation status, and any source
+conflicts.
 
 ---
 
@@ -183,8 +191,9 @@ Report: file path, item total, unit/tool split, and any source conflicts.
 > numbering; gate by level or criterion; de-duplicate tools into their own
 > section; use cascading unit → topic dropdowns, all closed by default; follow the
 > UI and state specs exactly.
-> Verify counts, persistence, reset, mobile, and theme. Record totals and any
-> source conflicts in the assessment ledger. Report them.
+> Add the shared `.pack-nav` and regenerate the hub. Verify counts, persistence,
+> reset, navigation, mobile, and theme. Record totals and any source conflicts in
+> the assessment ledger. Report them.
 
 ---
 
@@ -223,5 +232,6 @@ points; the official guide wins.
 - Remote assets, analytics, or dependencies.
 - Trusting stale repo metadata over dated official files.
 - Shipping without testing reload persistence and reset.
+- Shipping a pack page with no `.pack-nav`, a dead sibling link, or no hub entry.
 - Mixing MYP criterion strands and DP marks in one checklist.
 - Treating a specimen paper as the school's scope.

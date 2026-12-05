@@ -247,10 +247,85 @@
     .ans input[type="text"], .ans textarea { border: 1px solid #000; background: #fff; color: #000; }
     footer { border-color: #000; }
   }
+
+  /* Assessment-pack cross-nav */
+  .pack-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin: 0 0 18px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--hair);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .pack-nav a {
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    color: var(--dim);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pack-nav a:hover, .pack-nav a:focus-visible {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--hl);
+  }
+  .pack-nav a[aria-current="page"] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  @media print { .pack-nav { display: none; } }
+
+  /* Per-part answer fields and equation formatting */
+  .parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px 10px;
+    margin-top: 4px;
+  }
+  .part { min-width: 0; }
+  .part .flabel { margin-top: 0; }
+  .qbody b.math, .sqbody b.math {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .qbody b.math sup, .qbody b.math sub,
+  .sqbody b.math sup, .sqbody b.math sub { font-size: 0.72em; line-height: 0; }
+  .qbody .eq {
+    margin: 8px 0 10px;
+    padding: 7px 10px;
+    border-left: 2px solid var(--accent);
+    background: var(--panel);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 2px;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 3px; }
+  .frac .den { padding: 0 3px; }
+  .sqrt { white-space: nowrap; }
+  .sqrt .rad { border-top: 1px solid currentColor; padding: 0 2px; }
 </style>
 </head>
 <body>
 <main class="wrap">
+<nav class="pack-nav" aria-label="Assessment pack navigation">
+  <a href="../index.html">[ assessment index ]</a>
+  <a href="{{CHECKLIST_FILE}}">[ checklist ]</a>
+  <a href="{{NOTES_FILE}}">[ notes ]</a>
+  <a href="{{DIAGNOSTIC_FILE}}" aria-current="page">[ diagnostic ]</a>
+  <a href="{{LEDGER_FILE}}">[ ledger ]</a>
+</nav>
+
 
   <header>
     <p class="path">{{PROGRAMME}} / {{LEVEL}} / {{ASSESSMENT}} / diagnostic</p>
@@ -274,9 +349,9 @@
   <section class="howto" aria-label="Instructions">
     <h2>Instructions</h2>
     <ul>
-      <li>Answer in the boxes — <b>FINAL ANSWER(S)</b> is one line; <b>WORKING</b> takes as much space as you need.</li>
+      <li>Each part has its own <b>FINAL ANSWER</b> box; <b>WORKING</b> is shared across all parts.</li>
       <li>Show working — method marks survive slips; bare answers do not.</li>
-      <li>Label parts (a), (b), (c) in both boxes so your export stays readable.</li>
+      <li>The final boxes are already labelled (a), (b), (c); label your working steps to match.</li>
       <li>For diagrams or sketches, describe the key features in WORKING; attach a photo when you send the export if you prefer.</li>
       <li>Use plain text for notation: <code>^</code> for powers, <code>sqrt()</code> for roots, and label exact values.</li>
       <li>Autosave — answers save in this browser a moment after you stop typing. One browser, one device.</li>
@@ -399,11 +474,34 @@ var QUESTIONS = [
 
   /* ---- render ---- */
 
+
+  function partLabels(q) {
+    if (Array.isArray(q.parts) && q.parts.length) return q.parts.map(String);
+    var match = String(q.body || "").match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/i);
+    if (match) {
+      var count = (match[1].match(/<li\b/gi) || []).length;
+      if (count > 1) {
+        var labels = [];
+        for (var i = 0; i < count; i++) labels.push(String.fromCharCode(97 + i));
+        return labels;
+      }
+    }
+    return ["main"];
+  }
+
+  function formatMath(root) {
+    var mathRe = /[=<>≤≥≈≠×÷√∑Σ∞→≡∈|]|\b(?:log|ln|sin|cos|tan)\b/;
+    Array.prototype.forEach.call((root || document).querySelectorAll(".qbody b, .sqbody b"), function (b) {
+      if (mathRe.test(b.textContent)) b.classList.add("math");
+    });
+  }
+
   function cardHTML(q) {
-    var fid = "f-" + slug(q.id);
     var wid = "w-" + slug(q.id);
     var lvl = q.level || "";
     var lvlClass = (lvl === "AHL" || lvl === "HL") ? " ahl" : "";
+    var parts = partLabels(q);
+    var multi = parts.length > 1;
     return "" +
       '<article class="q" id="q-' + slug(q.id) + '">' +
         '<p class="qmeta"><span class="qnum">Q' + two(q.no) + '</span> // ' +
@@ -414,10 +512,18 @@ var QUESTIONS = [
         '<div class="qbody">' + q.body + '</div>' +
         '<p class="qsrc">Source // ' + esc(q.source) + '</p>' +
         '<div class="ans">' +
-          '<label class="flabel" for="' + fid + '">FINAL ANSWER(S)</label>' +
-          '<input type="text" id="' + fid + '" data-final="' + esc(q.id) + '" autocomplete="off" spellcheck="false" placeholder="final answer(s) only — label parts (a), (b) …">' +
-          '<label class="flabel" for="' + wid + '">WORKING</label>' +
-          '<textarea id="' + wid + '" data-work="' + esc(q.id) + '" rows="6" spellcheck="false" placeholder="working — label parts (a), (b) … · formula → substitution → answer"></textarea>' +
+          '<div class="parts">' +
+            parts.map(function (part) {
+              var fid = "f-" + slug(q.id) + "-" + part;
+              var lbl = multi ? "FINAL ANSWER (" + part + ")" : "FINAL ANSWER";
+              var ph = multi ? "answer for (" + part + ")" : "final answer only";
+              return '<div class="part"><label class="flabel" for="' + fid + '">' + lbl +
+                '</label><input type="text" id="' + fid + '" data-final="' + esc(q.id) +
+                '" data-part="' + esc(part) + '" autocomplete="off" spellcheck="false" placeholder="' + ph + '"></div>';
+            }).join('') +
+          '</div>' +
+          '<label class="flabel" for="' + wid + '">WORKING' + (multi ? ' // SHARED ACROSS PARTS' : '') + '</label>' +
+          '<textarea id="' + wid + '" data-work="' + esc(q.id) + '" rows="6" spellcheck="false" placeholder="working — show the steps for every part' + (multi ? '; label (a), (b) …' : '') + ' · formula → substitution → answer"></textarea>' +
         '</div>' +
       '</article>';
   }
@@ -455,9 +561,11 @@ var QUESTIONS = [
   function isAnswered(q) {
     var a = state.answers[q.id];
     if (!a) return false;
-    var f = typeof a.final === "string" ? a.final.trim() : "";
+    var hasPart = a.parts && typeof a.parts === "object" && Object.keys(a.parts).some(function (k) {
+      return typeof a.parts[k] === "string" && a.parts[k].trim();
+    });
     var w = typeof a.work === "string" ? a.work.trim() : "";
-    return !!(f || w);
+    return !!(hasPart || w);
   }
 
   function answeredCount() {
@@ -518,9 +626,15 @@ var QUESTIONS = [
     QUESTIONS.forEach(function (q) {
       var a = parsed.answers[q.id];
       if (!a || typeof a !== "object") return;
-      var f = typeof a.final === "string" ? a.final : "";
+      var parts = {};
+      if (a.parts && typeof a.parts === "object") {
+        Object.keys(a.parts).forEach(function (k) {
+          if (typeof a.parts[k] === "string") parts[k] = a.parts[k];
+        });
+      }
+      if (typeof a.final === "string" && a.final && !Object.keys(parts).length) parts[partLabels(q)[0] || "main"] = a.final;
       var w = typeof a.work === "string" ? a.work : "";
-      if (f || w) state.answers[q.id] = { final: f, work: w };
+      if (Object.keys(parts).length || w) state.answers[q.id] = { parts: parts, work: w };
     });
     if (typeof parsed.updatedAt === "number") state.updatedAt = parsed.updatedAt;
   }
@@ -528,9 +642,11 @@ var QUESTIONS = [
   function fillFields() {
     QUESTIONS.forEach(function (q) {
       var a = state.answers[q.id];
-      var f = document.getElementById("f-" + slug(q.id));
+      partLabels(q).forEach(function (part) {
+        var f = document.getElementById("f-" + slug(q.id) + "-" + part);
+        if (f) f.value = a && a.parts && typeof a.parts[part] === "string" ? a.parts[part] : "";
+      });
       var w = document.getElementById("w-" + slug(q.id));
-      if (f) f.value = a && typeof a.final === "string" ? a.final : "";
       if (w) w.value = a && typeof a.work === "string" ? a.work : "";
     });
   }
@@ -564,10 +680,17 @@ var QUESTIONS = [
     if (fid === null && wid === null) return;
     var id = fid !== null ? fid : wid;
     var a = state.answers[id];
-    if (!a) a = state.answers[id] = { final: "", work: "" };
-    if (fid !== null) a.final = t.value;
-    else a.work = t.value;
-    if (!a.final && !a.work) delete state.answers[id];
+    if (!a) a = state.answers[id] = { parts: {}, work: "" };
+    if (!a.parts || typeof a.parts !== "object") a.parts = {};
+    if (fid !== null) {
+      var part = t.getAttribute("data-part") || "main";
+      if (t.value) a.parts[part] = t.value;
+      else delete a.parts[part];
+    } else {
+      a.work = t.value;
+    }
+    var anyPart = Object.keys(a.parts).some(function (k) { return a.parts[k] && a.parts[k].trim(); });
+    if (!anyPart && !a.work) delete state.answers[id];
     scheduleSave();
     renderProgress();
   });
@@ -588,11 +711,8 @@ var QUESTIONS = [
     if (storageOK) {
       try { localStorage.removeItem(KEY); } catch (e) { storageOK = false; }
     }
-    QUESTIONS.forEach(function (q) {
-      var f = document.getElementById("f-" + slug(q.id));
-      var w = document.getElementById("w-" + slug(q.id));
-      if (f) f.value = "";
-      if (w) w.value = "";
+    Array.prototype.forEach.call(paper.querySelectorAll("input[data-final], textarea[data-work]"), function (el) {
+      el.value = "";
     });
     renderProgress();
     setStatus("cleared");
@@ -629,15 +749,19 @@ var QUESTIONS = [
     out.push("");
     out.push("---");
     QUESTIONS.forEach(function (q) {
-      var a = state.answers[q.id] || { final: "", work: "" };
+      var a = state.answers[q.id] || { parts: {}, work: "" };
       out.push("");
       out.push("## Q" + two(q.no) + " // " + q.topic + " — " + q.title + " [" + q.level + " // " + q.marks + " marks]");
       out.push("");
       out.push("source: " + q.source);
       out.push("");
-      out.push("FINAL ANSWER(S):");
+      var parts = partLabels(q);
+      out.push(parts.length > 1 ? "FINAL ANSWERS:" : "FINAL ANSWER:");
       out.push("");
-      out.push(answerText(a.final));
+      parts.forEach(function (part) {
+        var label = parts.length > 1 ? "(" + part + ") " : "";
+        out.push(label + answerText(a.parts && a.parts[part]));
+      });
       out.push("");
       out.push("WORKING:");
       out.push("");
@@ -677,7 +801,9 @@ var QUESTIONS = [
   renderUnitNav();
   restore();
   renderQuestions();
+  formatMath(paper);
   renderScheme();
+  formatMath(schemeList);
   fillFields();
   renderProgress();
 

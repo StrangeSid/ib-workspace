@@ -40,7 +40,11 @@
 - [ ] All units/topics closed on first load.
 - [ ] Persistence and reset tested.
 - [ ] Notes search/index/diagrams/print tested.
-- [ ] Diagnostic questions cover every in-scope topic; scheme hidden; export tested.
+- [ ] Diagnostic questions cover every in-scope topic; each part has its own
+      final-answer box, the working box is shared, equations are typeset, scheme
+      is hidden, and export is tested.
+- [ ] Pack cross-nav present on checklist, notes and diagnostic; index and sibling
+      links resolve; current page marked.
 - [ ] Mobile 390px and desktop ~900px tested.
 - [ ] Console clean.
 - [ ] Conflicts recorded in this file and the page footer.

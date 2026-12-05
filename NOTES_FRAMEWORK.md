@@ -138,6 +138,10 @@ Content rules:
 
 - Single self-contained `.html`; no external fonts, scripts, images, analytics, or
   network calls. Must work from `file://`.
+- Cross-nav: the shared `.pack-nav` bar immediately inside `<main class="wrap">`,
+  before the header. Link `[ assessment index ]` to `../index.html`, then the
+  sibling checklist, notes, diagnostic, and ledger. Mark the current page with
+  `aria-current="page"`; relative links only; same tab.
 - Left-aligned, `max-width: 900–960px`, `margin: 0`; never centred.
 - Monospace system stack; 13–14px body; 1.55–1.65 line-height.
 - Flat: 1px rules, no rounded corners, shadows, gradients, cards, icons, emoji.
@@ -202,9 +206,12 @@ Content rules:
     names accurate.
 11. **Ledger:** pack state, conflicts, and known gaps recorded in the assessment
     README.
+12. **Navigation:** `.pack-nav` is present before the header; the index and sibling
+    links resolve; the current page has `aria-current="page"`; no external assets
+    or new-tab links.
 
-Report: file path, topic count, source conflicts, and anything the student must
-confirm with the teacher.
+Report: file path, topic count, navigation status, source conflicts, and anything
+the student must confirm with the teacher.
 
 ---
 
@@ -219,8 +226,9 @@ confirm with the teacher.
 > self-contained HTML file with searchable index, collapsible topics, inline SVG
 > diagrams, objective/criterion coaching, answer frames, and a formula/criterion
 > sheet. Use the brutalist-terminal UI spec. Verify scope, accuracy, search,
-> mobile, print, and console. Record conflicts in the assessment ledger. Report
-> totals and source conflicts.
+> mobile, print, navigation, and console. Add the shared `.pack-nav` and regenerate
+> the hub. Record conflicts in the assessment ledger. Report totals and source
+> conflicts.
 
 ---
 
@@ -259,4 +267,5 @@ confirm with the teacher.
 - Omitting the school's answer framework and inventing a generic essay structure.
 - No mark scheme / criterion alignment, so the notes teach content but not marks.
 - No source lines; unreproducible claims.
+- No `.pack-nav`, a dead sibling link, or no hub entry.
 - Shipping without testing search, mobile overflow, print, and console errors.

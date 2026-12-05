@@ -259,7 +259,7 @@ then repeat.
    from `templates/exam/NOTES_SHELL.html`.
 5. **Build the diagnostic.** Follow
    [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md). Start from
-   `templates/exam/DIAGNOSTIC_SHELL.html`; one question per in-scope topic.
+   `templates/exam/DIAGNOSTIC_SHELL.html`; one question per in-scope topic. Give each part its own final-answer box, keep one shared working box, and use `.math`/`.frac`/`.eq` for equations.
 6. **Verify the files.** Use each framework's verification list. Then run
    `python3 scripts/verify.py`.
 7. **Record the result.** Update the ledger: item counts, question/mark totals,
@@ -278,8 +278,10 @@ open "Exam Syllabus/index.html"
 ```
 
 The generator scans the exam folder and writes a self-contained index. Re-run it
-after adding or renaming a pack. Use `--check` in CI if you want to fail on a stale
-hub.
+after adding or renaming a pack. The pack pages keep their `.pack-nav` when you
+replace sample content: index, sibling checklist/notes/diagnostic, and ledger.
+`verify.py` checks that nav and the generated hub. Use `--check` in CI if you want
+to fail on a stale hub.
 
 ---
 

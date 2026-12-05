@@ -183,7 +183,7 @@ The agent should read these in order and be able to summarise them:
 2. `DOCS.md` — tree, roles, naming, index contract, review schema.
 3. `CHECKLIST_FRAMEWORK.md` — checklist extraction, UI, state, verification.
 4. `NOTES_FRAMEWORK.md` — notes architecture, search, diagrams, verification.
-5. `DIAGNOSTIC_FRAMEWORK.md` — coverage questions, answer capture, export, scheme.
+5. `DIAGNOSTIC_FRAMEWORK.md` — coverage questions, per-part answer boxes, shared working, export, scheme.
 6. `UPDATE_RESOURCES.md` — ingest algorithm and report template.
 7. `BOOTSTRAP.md` — phase-gated replication for a new subject combo.
 

@@ -64,7 +64,8 @@ The page is data-driven. Each question is one object in the `QUESTIONS` array:
   "title": "Scientific notation",
   "body": "<p>Question text with HTML…</p>",
   "scheme": "<p>Mark scheme or criterion descriptors…</p>",
-  "source": "Official/teacher/shared source; syllabus reference."
+  "source": "Official/teacher/shared source; syllabus reference.",
+  "parts": ["a", "b", "c"]   // optional; auto-derived from the first <ol> with >1 <li>
 }
 ```
 
@@ -77,6 +78,11 @@ Rules:
   task uses; explain it in the footer.
 - `level` is displayed on the card. Use `MYP5`, `SL`, `HL`, `AHL`, or `Core`.
 - `source` must name the source and the syllabus reference. Do not leave it blank.
+- `parts` is optional. If omitted, the renderer counts `<li>` items in the first
+  `<ol>` in `body`; one part gets one `FINAL ANSWER` field, multiple parts get
+  `FINAL ANSWER (a)`, `(b)`, …
+- One shared `WORKING` textarea follows the part fields. Do not repeat the working
+  box for every part.
 
 ### 2.3 Mark scheme
 
@@ -111,8 +117,13 @@ Rules:
   - instructions;
   - unit navigation generated from `UNIT_NAMES`;
   - question cards rendered from `QUESTIONS`;
-  - answer areas: one-line final answer + working textarea per question;
+  - answer areas: one final-answer input per part, plus one shared working
+    textarea per question;
   - mark scheme in a closed `<details id="scheme">`;
+  - cross-nav: the shared `.pack-nav` bar immediately inside `<main class="wrap">`,
+    before the header. Link `[ assessment index ]` to `../index.html`, then the
+    sibling checklist, notes, diagnostic, and ledger. Mark the current page with
+    `aria-current="page"`; relative links only; same tab;
   - footer: content counts, storage note, sources, build date.
 - The mark scheme must not be visible on first load.
 - The page must not submit anything. Export is a local download only.
@@ -130,7 +141,12 @@ Rules:
 - One accent colour. Light theme by default.
 - Sticky status bar at the top; it must not cover the header on mobile.
 - Question cards: meta line (`Q01 // topic // level // marks`), title, body,
-  source line, final-answer input, working textarea.
+  source line, part answer grid, shared working textarea.
+- Part answers: one labelled input per part in a responsive grid
+  (`repeat(auto-fit, minmax(180px, 1fr))`); mobile falls back to one column.
+- Equations: add `.math` to bold formulas; use `.frac` with `.num`/`.den` for
+  stacked fractions and `.eq` for a display equation block. Use a system math/serif
+  stack for `.math`, not an external font or CDN.
 - Answer inputs: full width, 1px border, monospace, visible focus ring.
 - Mark scheme: closed `<details>`, show/hide labels, warning not to open early.
 - Print: hide status bar, unit nav, and scheme; keep questions and answer boxes;
@@ -151,7 +167,10 @@ Rules:
 ```json
 {
   "answers": {
-    "1.1": { "final": "…", "work": "…" }
+    "1.1": {
+      "parts": { "a": "…", "b": "…" },
+      "work": "…"
+    }
   },
   "updatedAt": 1760000000000
 }
@@ -159,6 +178,8 @@ Rules:
 
 - Save on input with a short debounce (≈200ms); save on `beforeunload`.
 - Restore on load; tolerate blocked or corrupt storage without breaking the page.
+- Migrate older `{ "final": "…" }` data into the first part label (`parts.a` for a
+  multi-part question, `parts.main` for a single-part question).
 - Remove the key when there are no answers.
 - Reset: confirm, clear storage, clear fields, reset progress, set status.
 - Do not store the mark scheme state, scroll position, or filters.
@@ -173,19 +194,26 @@ Rules:
    reconcile with `QUESTIONS`.
 3. **Unique IDs:** no duplicate `id`; no duplicate DOM field IDs.
 4. **First load:** all answer fields empty; scheme closed; no `open` attribute.
-5. **Persistence:** type in final/working → reload → values restored; save status
-   updates; reset clears fields and storage.
-6. **Export:** MD and JSON download locally; filenames are sensible; content
+5. **Persistence:** type in every part and the shared working box → reload → all
+   values restored; save status updates; reset clears every part field and storage.
+6. **Part layout:** each `<li>` part has its own final-answer box; single-part
+   questions show one `FINAL ANSWER`; the working box is shared, not repeated.
+7. **Math formatting:** `.math`/`.frac`/`.eq` render without overflow; no external
+   math library.
+8. **Export:** MD and JSON download locally; filenames are sensible; content
    includes every question, answer, working, and source.
-7. **Mark scheme:** closed by default; opens; content matches the questions.
-8. **Layout:** 390px and ~900px; no overflow; print preview sane.
-9. **Input:** keyboard reachable; focus ring visible; textareas usable on mobile.
-10. **Console:** no errors on load, input, reset, or export.
-11. **Ledger:** question count, mark total, and source conflicts recorded in the
+9. **Mark scheme:** closed by default; opens; content matches the questions.
+10. **Layout:** 390px and ~900px; no overflow; print preview sane.
+11. **Input:** keyboard reachable; focus ring visible; textareas usable on mobile.
+12. **Console:** no errors on load, input, reset, or export.
+13. **Ledger:** question count, mark total, and source conflicts recorded in the
     assessment README.
+14. **Navigation:** `.pack-nav` is present before the header; the index and sibling
+    links resolve; the current page has `aria-current="page"`; no external assets
+    or new-tab links.
 
-Report: file path, question count, mark total, per-unit split, source conflicts,
-and anything the student must confirm with the teacher.
+Report: file path, question count, mark total, per-unit split, navigation status,
+source conflicts, and anything the student must confirm with the teacher.
 
 ---
 
@@ -198,9 +226,12 @@ and anything the student must confirm with the teacher.
 > paper/task structure from the newest official source. Build one question per
 > in-scope topic, with a source line and a hidden mark scheme or criterion frame.
 > Use `templates/exam/DIAGNOSTIC_SHELL.html`; replace the `QUESTIONS` array and
-> `UNIT_NAMES`, keep the CSS/JS. Set the storage key and export filenames. Verify
-> coverage, counts, persistence, reset, export, mobile, print, and console.
-> Record totals and conflicts in the assessment ledger. Report them.
+> `UNIT_NAMES`, keep the CSS/JS. Set the storage key and export filenames. Use one
+> final-answer input per part and one shared working box; use `.math`/`.frac`/`.eq`
+> for equations. Verify
+> coverage, counts, persistence, reset, export, navigation, mobile, print, and
+> console. Add the shared `.pack-nav` and regenerate the hub. Record totals and
+> conflicts in the assessment ledger. Report them.
 
 ---
 
@@ -235,7 +266,8 @@ and anything the student must confirm with the teacher.
 - MYP criteria converted into DP marks.
 - A page that submits answers to a server, or sends analytics.
 - External fonts, scripts, images, or CDNs.
-- No export; answers trapped in one browser.
+- No per-part answer boxes, a repeated working box, or no export; answers trapped in one browser.
 - Reset without confirmation.
 - Printing that includes the mark scheme or hides the answer boxes.
 - Claiming the diagnostic is a predicted paper or an official IB assessment.
+- No `.pack-nav`, a dead sibling link, or no hub entry.

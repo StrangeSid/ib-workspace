@@ -3,6 +3,18 @@
 All notable changes to the template. Student workspaces should keep their own
 history through commits; this file tracks the reusable system.
 
+## 1.2.0 — 2026-12-05
+
+- Add a shared `.pack-nav` to the checklist, notes, and diagnostic shells:
+  assessment index, sibling pages, and ledger, with the current page marked.
+- Add a `.hub-nav` to the generated assessment index.
+- Diagnostic shell now gives every `<li>` part its own final-answer box while
+  keeping one shared working textarea; equations use `.math`/`.frac`/`.eq`.
+- `verify.py` now checks pack cross-nav links, current-page state, dead links, hub
+  nav, and the diagnostic part/math structure.
+- Update Exam Syllabus README and the three framework documents with the navigation
+  and answer-capture contracts.
+
 ## 1.1.0 — 2026-12-04
 
 - Add `DIAGNOSTIC_FRAMEWORK.md` and `templates/exam/DIAGNOSTIC_SHELL.html`.

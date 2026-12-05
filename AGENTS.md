@@ -132,10 +132,12 @@ Full algorithm and commands: `UPDATE_RESOURCES.md`.
    `NOTES_FRAMEWORK.md`.
 5. Build the diagnostic from `templates/exam/DIAGNOSTIC_SHELL.html` using
    `DIAGNOSTIC_FRAMEWORK.md`; one question per in-scope topic.
-6. Run the framework verification lists, then `python3 scripts/verify.py`.
-7. Regenerate the hub with `python3 scripts/build_exam_hub.py`.
-8. Report item counts, question/mark totals, source conflicts, and anything the
-   student must confirm with a teacher.
+6. Keep the generated `.pack-nav` on each page: index, sibling checklist/notes/
+   diagnostic, and ledger; current page marked with `aria-current="page"`.
+7. Run the framework verification lists, then `python3 scripts/verify.py`.
+8. Regenerate the hub with `python3 scripts/build_exam_hub.py`.
+9. Report item counts, question/mark totals, navigation status, source conflicts,
+   and anything the student must confirm with a teacher.
 
 Never copy a whole textbook into the notes or diagnostic. Never present HL-only or
 extension content as required for an SL/MYP student. Never omit the school's named
@@ -189,6 +191,10 @@ A task is done only when:
 - [ ] `Processed_Text/` has a mirror for every new machine-readable source.
 - [ ] Every `Student_Work/<Task>/` has a `REVIEW.md`.
 - [ ] Every assessment HTML file is self-contained and works from `file://`.
+- [ ] Every pack page has `.pack-nav` with a working index, sibling and ledger link;
+      the current page is marked.
+- [ ] Diagnostics give each part its own final-answer box and keep one shared
+      working box; equations use `.math`/`.frac`/`.eq` without external assets.
 - [ ] Checklist IDs are unique, counts reconcile, and all units/topics start closed.
 - [ ] Notes search, index, diagrams, and print work.
 - [ ] `python3 scripts/verify.py` exits 0.

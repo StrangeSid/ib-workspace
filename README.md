@@ -98,7 +98,7 @@ make hub
 | [BOOTSTRAP.md](BOOTSTRAP.md) | Phase-gated runbook to replicate this for any MYP/DP subject combo |
 | [CHECKLIST_FRAMEWORK.md](CHECKLIST_FRAMEWORK.md) | Spec for a single-file, offline, cascading assessment checklist |
 | [NOTES_FRAMEWORK.md](NOTES_FRAMEWORK.md) | Spec for a searchable, self-contained revision page |
-| [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md) | Spec for a topic-by-topic diagnostic with answer capture, export, and a hidden scheme |
+| [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md) | Spec for a topic-by-topic diagnostic with per-part answer boxes, shared working, export, and a hidden scheme |
 | [UPDATE_RESOURCES.md](UPDATE_RESOURCES.md) | Recurring LMS / mail / external-resource sync playbook |
 | [PUBLISHING.md](PUBLISHING.md) | Opt-in audit for the day you decide to publish; not part of setup |
 | [integrations/](integrations/) | Adapter notes for Indus LMS, Mail.app, and the IB resource index |
@@ -145,12 +145,14 @@ For each subject and assessment, the workspace produces a four-file pack in
 |:--|:--|
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Checklist.html` | Cascading topic checklist, offline, saves progress in `localStorage` |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_Notes.html` | Searchable revision page: definitions, worked examples, diagrams, criteria coaching, answer frames |
-| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Topic-by-topic diagnostic: one question per topic, answer capture, autosave, export, hidden mark scheme |
+| `<CODE>_<LEVEL>_<ASSESSMENT>_Diagnostic.html` | Topic-by-topic diagnostic: one question per topic, one final-answer box per part, shared working box, autosave, export, hidden mark scheme |
 | `<CODE>_<LEVEL>_<ASSESSMENT>_README.md` | Scope ledger: sources, dates, conflicts, level/criterion exclusions, verification date |
 
 All HTML files are single-file, dependency-free, and work from `file://`. No
-fonts, CDNs, analytics, or network calls. The checklist is closed by default and
-persists checks and open dropdowns. The notes page has full-text search, an index,
+fonts, CDNs, analytics, or network calls. Every pack page carries the same
+`.pack-nav`: back to the generated assessment index, across to the sibling
+checklist/notes/diagnostic and ledger, with the current page marked. The checklist
+is closed by default and persists checks and open dropdowns. The notes page has full-text search, an index,
 inline SVG diagrams, and print support. The diagnostic page saves answers locally,
 exports Markdown/JSON, and keeps the mark scheme closed until the student is ready.
 
@@ -161,7 +163,8 @@ The specs are strict on purpose:
 - [NOTES_FRAMEWORK.md](NOTES_FRAMEWORK.md) — source priority, content architecture,
   search contract, diagrams, criteria/objective alignment, verification.
 - [DIAGNOSTIC_FRAMEWORK.md](DIAGNOSTIC_FRAMEWORK.md) — coverage map, question
-  schema, answer capture, Markdown/JSON export, hidden scheme, verification.
+  schema, per-part answer capture, shared working, Markdown/JSON export, hidden
+  scheme, verification.
 
 MYP and DP both work:
 
